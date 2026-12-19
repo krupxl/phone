@@ -363,18 +363,75 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // (KY), across the width the keys use their own pitch (U) so they keep a margin from the frame
   var KY = L / (5.6 * PHI * PHI / 2);
 
+  // G2 (curvature-continuous) corners. A plain radius jumps from zero curvature on the straight edge
+  // to 1/r on the arc, which shows as a hard line in reflections on a bead-blasted edge. Here each
+  // corner is a clothoid (Euler spiral, curvature rising linearly from 0 to 1/r), a shorter circular
+  // arc of radius r, and the mirrored clothoid back out, so curvature never jumps and never
+  // overshoots 1/r: r stays the tightest radius on the corner. SMOOTH is the share of the 90 degree
+  // turn handed to the two clothoids (0 = a plain radius; 0.6 = 27 degrees each, like the 60% corner
+  // smoothing of iOS-style continuous corners), which makes the corner start about 1.5 r from its
+  // vertex instead of r. Where a shape is too small for that, smoothing gives way first, then the
+  // radius, so pill shapes stay pills.
+  var SMOOTH = 0.6, CLOTHOID_PTS = 16;
+  function clothoid(r, phi) {
+    // from (0, 0) heading +x, turning left through phi over length 2 r phi; Simpson-integrated
+    var Ls = 2 * r * phi, pts = [[0, 0]], x = 0, y = 0, sub = 4;
+    function th(s) { return s * s / (2 * r * Ls); }
+    for (var i = 0; i < CLOTHOID_PTS; i++) {
+      for (var j = 0; j < sub; j++) {
+        var s0 = (i * sub + j) * Ls / (CLOTHOID_PTS * sub), h = Ls / (CLOTHOID_PTS * sub), sm = s0 + h / 2, s1 = s0 + h;
+        x += h / 6 * (Math.cos(th(s0)) + 4 * Math.cos(th(sm)) + Math.cos(th(s1)));
+        y += h / 6 * (Math.sin(th(s0)) + 4 * Math.sin(th(sm)) + Math.sin(th(s1)));
+      }
+      pts.push([x, y]);
+    }
+    // arc centre, measured from the clothoid's start; the corner vertex is (cx + cy, 0)
+    var cx = x - r * Math.sin(phi), cy = y + r * Math.cos(phi);
+    return { pts: pts, cx: cx, cy: cy, ext: cx + cy };
+  }
+  function g2Fit(r, budget) {
+    // returns [radius, transition angle] so the corner reaches no further than budget along an edge
+    if (r >= budget) return [budget, 0];
+    var phi = Math.PI / 4 * SMOOTH;
+    if (clothoid(r, phi).ext <= budget) return [r, phi];
+    var lo = 0, hi = phi;
+    for (var i = 0; i < 24; i++) { var m = (lo + hi) / 2; if (clothoid(r, m).ext <= budget) lo = m; else hi = m; }
+    return [r, lo];
+  }
+  function g2Corner(vx, vy, r, phi, a0) {
+    // vertex (vx, vy); local frame: vertex at the origin, incoming edge along y = 0 travelling +x,
+    // outgoing edge along x = 0 travelling +y; a0 is the arc's start angle for a plain radius
+    var rot = a0 + Math.PI / 2, cs = Math.cos(rot), sn = Math.sin(rot);
+    function P(x, y) { return new THREE.Vector2(vx + x * cs - y * sn, vy + x * sn + y * cs); }
+    if (phi < 1e-4) {
+      return { r: r, phi: 0, a0: a0, centre: P(-r, r), entry: [P(-r, 0)], exit: [P(0, r)] };
+    }
+    var c = clothoid(r, phi), e = c.ext;
+    var entry = c.pts.map(function (p) { return P(p[0] - e, p[1]); });
+    // the exit mirrors the entry across the corner's diagonal: (u, v) -> (-v, -u)
+    var exit = c.pts.slice().reverse().map(function (p) { return P(-p[1], -(p[0] - e)); });
+    return { r: r, phi: phi, a0: a0, centre: P(c.cx - e, c.cy), entry: entry, exit: exit };
+  }
   function rrShape(x0, y0, x1, y1, rb, rt) {
     rb = Math.max(rb, 0.001); rt = Math.max(rt, 0.001);
+    var w = x1 - x0, h = y1 - y0;
+    var fb = g2Fit(rb, Math.min(w / 2, h * rb / (rb + rt)));
+    var ft = g2Fit(rt, Math.min(w / 2, h * rt / (rb + rt)));
+    var corners = [
+      g2Corner(x1, y0, fb[0], fb[1], -Math.PI / 2),  // bottom right
+      g2Corner(x1, y1, ft[0], ft[1], 0),             // top right
+      g2Corner(x0, y1, ft[0], ft[1], Math.PI / 2),   // top left
+      g2Corner(x0, y0, fb[0], fb[1], Math.PI)        // bottom left
+    ];
     var s = new THREE.Shape();
-    s.moveTo(x0 + rb, y0);
-    s.lineTo(x1 - rb, y0);
-    s.absarc(x1 - rb, y0 + rb, rb, -Math.PI / 2, 0, false);
-    s.lineTo(x1, y1 - rt);
-    s.absarc(x1 - rt, y1 - rt, rt, 0, Math.PI / 2, false);
-    s.lineTo(x0 + rt, y1);
-    s.absarc(x0 + rt, y1 - rt, rt, Math.PI / 2, Math.PI, false);
-    s.lineTo(x0, y0 + rb);
-    s.absarc(x0 + rb, y0 + rb, rb, Math.PI, Math.PI * 1.5, false);
+    var exits = corners[3].exit, last = exits[exits.length - 1];
+    s.moveTo(last.x, last.y);
+    corners.forEach(function (k) {
+      k.entry.forEach(function (p) { if (p.distanceTo(last) > 1e-7) { s.lineTo(p.x, p.y); last = p; } });
+      s.absarc(k.centre.x, k.centre.y, k.r, k.a0 + k.phi, k.a0 + Math.PI / 2 - k.phi, false);
+      k.exit.forEach(function (p, i) { if (i > 0) s.lineTo(p.x, p.y); });
+      last = k.exit[k.exit.length - 1];
+    });
     return s;
   }
 

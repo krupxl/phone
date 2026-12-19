@@ -18,7 +18,7 @@ Positions are given as millimetres **from the hinge** along the length of each h
 | Each half | 78.5 × 65.5 × 7.5 mm, exactly 6:5 |
 | Closed | 82 × 65.5 × 17 mm (two halves, 1.6 mm gap, spine 3.5 mm proud of the hinge end) |
 | Open flat | 157 × 65.5 mm, 12:5 |
-| Corners | 1.4 mm edge bevel all round; outer corners 6.2 mm radius at the far ends, 1.6 mm at the hinge end |
+| Corners | 1.4 mm edge bevel all round; outer corners 6.2 mm radius at the far ends, 1.6 mm at the hinge end. Every corner radius (body, glass, display, door, keys, buttons, ports) is a **G2 continuous-curvature corner**, not a plain arc: a clothoid lead-in from each straight edge, curvature rising evenly from zero to 1/r, then the arc. 60% smoothing (27° of each 90° turn in the lead-ins), so a corner starts about 1.5 r from its vertex; the stated radius is the tightest point. Where a part is too small for full smoothing (pill-ended buttons and ports), smoothing reduces first |
 | Material | Bead-blasted 6000-series aluminium, anodised (clear, or dyed for colours) |
 | Weight | About 160 to 180 g *(est.)*, unconstrained by design |
 
