@@ -216,9 +216,9 @@ Pro-level cooling (memory beside the chip, a metal-over-foam pad, a large vapour
 
 | | |
 |---|---|
-| Rear | 48 MP, 1/2" sensor, flush with the back under a sapphire cover |
-| Pixels | 0.8 µm, 1.6 µm binned to 12 MP |
-| Lens | 26 mm, f/1.8 |
+| Rear | 48 to 50 MP, about 1/2" sensor, flush with the back under a sapphire cover |
+| Pixels | 0.8 µm, 1.6 µm binned to about 12 MP |
+| Lens | 26 mm, f/1.6 to f/1.8 |
 | Stabilisation | Optical |
 | Front | For video calls |
 

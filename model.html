@@ -160,9 +160,9 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     <div class="spec">
       <h2>Camera</h2>
       <dl class="dims">
-        <dt>Rear</dt><dd>48 MP, 1/2" sensor, flush under a sapphire cover</dd>
-        <dt>Pixels</dt><dd>0.8 µm, 1.6 µm binned to 12 MP</dd>
-        <dt>Lens</dt><dd>26 mm, f/1.8</dd>
+        <dt>Rear</dt><dd>48 to 50 MP, about 1/2" sensor, flush under a sapphire cover</dd>
+        <dt>Pixels</dt><dd>0.8 µm, 1.6 µm binned to about 12 MP</dd>
+        <dt>Lens</dt><dd>26 mm, f/1.6 to f/1.8</dd>
         <dt>Stabilisation</dt><dd>Optical</dd>
         <dt>Front</dt><dd>For video calls</dd>
       </dl>
@@ -1016,7 +1016,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // the flash has a low-power coloured LED: with the lid shut it breathes softly after a missed call
   var flashMat = new THREE.MeshStandardMaterial({ color: srgb(0xdcd5c3), roughness: 0.35, metalness: 0, emissive: srgb(0x7cc7a4), emissiveIntensity: 0 });
   var missed = false, glowT = 0;
-  // sized for a 1/2" 48MP sensor module: 8 mm ring, flush with the 7.5 mm back
+  // sized for a 1/2" 48 to 50 MP sensor module: 8 mm ring, flush with the 7.5 mm back
   // 12 mm from the far end: 2 mm further towards the hinge than first drawn, so the rear camera
   // module clears the front camera module inside the screen half
   var camY = L - 1.2;
