@@ -189,9 +189,9 @@ Pro-level cooling (memory beside the chip, a metal-over-foam pad, a large vapour
 
 - The wider body also gave a bigger screen (3.5 in) and battery (about 2,250 mAh).
 - **Confirm by hand:** print a keyboard mock-up at 65.5 mm and type on it (speed, errors, thumb strain) before tooling.
-- The mock-ups also test the weight and balance in the hand, reaching the zoom slider and power button, and the edges of the battery door.
+- The mock-up also tests the weight and balance in the hand, reaching the zoom slider and power button, and the edges of the battery door.
 - **What keyboard phones teach (research, November 2026):**
-  - The best-loved keyboard phones were wider than this one (about 67 to 72 mm), and the most praised one gained its reputation partly by widening its keyboard. Width is the single biggest factor, so the 64 mm mock-up is worth making.
+  - The best-loved keyboard phones were wider than this one (about 67 to 72 mm), and the most praised one gained its reputation partly by widening its keyboard. Width is the single biggest factor, which is why the phone went from 60 to 65.5 mm.
   - Those keyboards had four rows and put digits on a phone-style 3×3 block of letter keys. This phone keeps a dedicated number row by choice, accepting one more row of thumb travel.
   - Comfort came from sculpted keys angled towards each thumb, frets between rows, and a light, fast press, more than from key count. This phone adopts the first two; the third is for the key mechanism supplier.
   - Thumb travel is what slows typing; models of two-thumb typing reward short distances and alternating thumbs. Hence the compact block in the thumb zone and the shortcut rows at the far end.

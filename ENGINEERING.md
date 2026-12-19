@@ -403,5 +403,5 @@ Target: IP68 at the same depth and time as current flagship phones.
 ## 14. Not yet decided
 
 - The chip (waits on software), which sets the main board, power management and parts of the hinge flex.
-- Width confirmed by hand with a keyboard mock-up (65.5 mm chosen).
+- Width: 65.5 mm chosen on paper, still to be confirmed by hand with a keyboard mock-up before tooling.
 - Speaker amplifier placement (sub-board or main board).
