@@ -10,7 +10,7 @@ Basic and touch-free by intent: the phone is for talking and making things, not 
 
 1. **Communication and creation, not consumption.** Every app and feature has to help you talk to people or make something. No feeds, no infinite scroll, no recommendations, no app store to browse.
 2. **Quiet ink.** The screen is mostly black and white. Colour appears only where it does a job: the call keys, a recording light, a warning, a photo. No decorative colour, gradients or wallpapers.
-3. **Every action is deliberate.** No touchscreen and no swiping. Moving and choosing are done with the joystick and keys; nothing happens by brushing the phone.
+3. **Every action is deliberate.** No touch and no swiping in our interface. Moving and choosing are done with the joystick and keys; nothing happens by brushing the phone.
 4. **Physical controls are the authority.** The silent switch and the connection switch decide what the phone may do. Software can never quietly override them.
 5. **People before apps.** Calls and messages from people come through; apps do not interrupt.
 6. **Calm by default, everything readable.** Large clear type, at least 4.5:1 contrast, the same layout everywhere.
@@ -31,7 +31,7 @@ Basic and touch-free by intent: the phone is for talking and making things, not 
 
 **Chip:** certified Android works on both candidates (MediaTek Dimensity 8500 class or the current Qualcomm Snapdragon 8s class). The deciding factor becomes the **length of the vendor's committed update support**, so that the 7-year target is achievable. To confirm with both vendors.
 
-**Biggest risk:** Google certification of a phone with **no touchscreen**. Android's rules allow non-touch devices navigated by D-pad, but certifying one with Google's apps is not routine. Raise it with Google before anything else is committed.
+**Touch layer, decided:** Google's compatibility rules require touchscreen input on a handheld device, so a phone with no touchscreen cannot be certified. The panel therefore has a touch layer (stock panels include one). Our interface ignores it completely: touch is off on Home and in every core app, and on only while a curated third-party app is in front, since those were built for touch. Still to raise with Google early: that a keys-only interface on a touch-capable phone is acceptable,. The stock 3.92 in screen (2.58 × 2.96 in) also clears the minimum screen size rule we were unsure of.
 
 ---
 
@@ -66,6 +66,7 @@ The eight shape keys sit just below the screen's bottom edge when the phone is o
 - **Hold** a key: its own job, the printed meaning, from anywhere (hold lens for the camera, wave to record a voice note, + for the dialler, and so on).
 - An inverted cell means that action is on or chosen (Speaker on, Photo mode); colour only where it matters (End in red).
 - **Home** has no strip: there, a press is the printed meaning.
+- **The main action is never only on the strip.** The shape keys are the furthest keys from the base, so a screen's main action (Send, the shutter, End) is always also the joystick click, or Enter while typing, done from the thumb zone. The strip holds everything else, and may repeat the main action as a label.
 - The keyboard stays for typing; letters no longer double as call controls.
 
 | Screen | Make row (upper) | Talk row (lower, nearest the keys) |
@@ -121,9 +122,9 @@ Day-one list (installed from inside our interface, nothing else can be):
 
 Later, by decision: music and podcasts.
 
-**How touch apps run without a touchscreen:**
+**How touch apps run:**
 - **Focus mode (default):** the joystick moves focus between buttons and fields, click activates, typing goes to the focused field. Most apps work this way, as Android supports D-pad navigation.
-- **Pointer mode (fallback):** for apps with parts focus cannot reach, a press of Menu toggles an on-screen pointer steered by the joystick.
+- **Touch (inside these apps only):** for the parts focus cannot reach, the screen's touch layer is on while a curated third-party app is in front, and off again the moment you leave it. This replaced an on-screen pointer steered by the joystick.
 - **Per-app tuning:** each curated app is tested and can get key shortcuts (for example, Message keys straight to a WhatsApp chat). An app only joins the list if it works well this way.
 
 ---
@@ -143,6 +144,11 @@ Software must never work around either switch.
 
 ## 8. Signals
 
+- **Cover screen** (under the glass band, 536 × 240, no touch): off unless one of these is true.
+  - **A call:** the caller's name while the phone rings, and a missed call afterwards until the lid is next opened.
+  - **Viewfinder:** whenever the camera is open, it shows what the rear camera sees, so whoever the camera points at can frame themselves. The picture turns over when the phone is open, because the screen is mounted to read upright with the hinge held up.
+  - Other uses are still to be chosen. The rule: it shows something you asked for or a person reaching you, never a feed to check.
+  - Proposed, not decided: with the lid shut, a double press of the power button opens the camera on the cover screen, the power button is the shutter and the zoom slider zooms.
 - **Outside light** (the flash's colour LED, lid shut): missed call breathes green; a favourite calling glows their colour, pulsing with the ring; charging is amber, white when full. Each can be turned off.
 - **Inside:** no banners from apps. Calls and messages from people show; everything else waits quietly in its app. No badges except unread messages from people.
 - **Haptics:** a soft tick for joystick clicks and zoom steps; distinct patterns for calls and messages.
@@ -224,9 +230,9 @@ Moving the highlight item by item gives no haptic, so scrolling is not a buzz. S
 
 - **Entering a list:** the highlight starts on the first item, or on the item you last opened there.
 - **Going back:** the highlight returns to where it was.
-- **Conversation:** the typing field has focus; the joystick moves up into the messages.
+- **Conversation:** the typing field has focus; the joystick moves up into the messages. Enter sends; Shift with Enter starts a new line.
 - **On a call:** a joystick click ends the call (End is the default action), as do the strip's End key and closing the lid.
-- **Third-party apps:** focus mode starts on the app's first control; if an app loses focus entirely, Menu offers pointer mode.
+- **Third-party apps:** focus mode starts on the app's first control; if an app loses focus entirely, the screen can be touched there.
 
 ### 11.6 Typing
 
@@ -247,9 +253,9 @@ Moving the highlight item by item gives no haptic, so scrolling is not a buzz. S
 
 ## 12. Open questions
 
-- **Google certification for a no-touchscreen phone** (section 2): confirm first.
+- **Google certification** (section 2): confirm that a touch layer used only inside third-party apps satisfies it.
 - **Chip vendor update commitment**: which gives the longest support.
-- **Curated apps without touch**: test the day-one list in focus and pointer modes; agree shortcuts.
+- **Curated apps without touch**: test the day-one list in focus mode and with touch; agree shortcuts.
 - **Contactless payment** through an aluminium body (NFC antenna at the battery door seam, see `ENGINEERING.md`).
 - **RCS and WhatsApp in Talk mode**: confirm the "waits until Open" behaviour is clear enough.
 - **Moving video to a computer**: plain USB folders first; a companion app only if needed.

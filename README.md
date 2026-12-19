@@ -1,12 +1,12 @@
 # QWERTY Flip Concept
 
-A concept phone for **communication and creation, not consumption**: a clamshell with a screen and a physical QWERTY keyboard inside, no touchscreen and nothing to swipe, a good camera and microphones for making things, and everyday speakers. Not a pro studio camera: photos and video should be good, not studio-grade.
+A concept phone for **communication and creation, not consumption**: a clamshell with a screen and a physical QWERTY keyboard inside, nothing to touch or swipe in its own interface, a good camera and microphones for making things, and everyday speakers. Not a pro studio camera: photos and video should be good, not studio-grade.
 
 `index.html` is an interactive 3D model of the phone (three.js, loaded from a CDN). Open it in a browser: drag to turn, scroll to zoom, tap the phone to open or close it. The controls under the model change the hinge angle, the colour, the view and the switches, pick which designed screen it shows (Home, Messages, Conversation, Camera, Note, Contacts, Calendar, Settings), show the phone on a call or after a missed call, and take the battery door off.
 
 ## Design principles
 
-- **No touchscreen, no swiping.** Navigation is a joystick, Back and Menu keys, a keyboard and a side zoom slider. Every action is deliberate.
+- **No touch, no swiping in our interface.** Navigation is a joystick, Back and Menu keys, a keyboard and a side zoom slider. Every action is deliberate. The screen does have a touch layer, because Google requires one for certified Android and stock panels include it, but it is switched off everywhere except inside the few curated third-party apps, which were built for touch.
 - **Symmetry.** Everything sits on a centre line or is mirrored across it. One deliberate exception: the keyboard sits low on its half, in the thumb zone, so it no longer mirrors the screen across the fold.
 - **Clean proportion.** Each half is exactly 6:5, so the open phone is 12:5.
 - **Physical controls for big decisions.** Silent and connection levels are hardware switches, not settings.
@@ -19,11 +19,11 @@ A concept phone for **communication and creation, not consumption**: a clamshell
 
 | | |
 |---|---|
-| Closed | 82 × 65.5 × 17 mm, flush camera |
-| Open flat | 157 × 65.5 mm |
+| Closed | 90 × 72 × 17 mm, flush camera |
+| Open flat | 173 × 72 mm |
 | Proportion | Each half 6:5 (length : width); open 12:5 |
-| Each half | 78.5 × 65.5 × 7.5 mm |
-| Weight | About 160 to 180 g (estimate) |
+| Each half | 86.4 × 72 × 7.5 mm |
+| Weight | About 195 to 215 g (estimate) |
 
 ### Core parts
 
@@ -36,7 +36,7 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 | Main camera sensor | 48 to 50 MP, about 1/2", 0.8 µm pixels binned to 1.6 µm, phase-detect focus | 50 MP mid-range sensors from Sony (LYTIA), Samsung (ISOCELL) or OmniVision. Sensor size to confirm |
 | Main camera lens | 26 mm, f/1.6 to f/1.8, optical stabilisation, flush, under a sapphire cover | A camera module maker's stock module, or a custom one built around the chosen sensor |
 | Front camera | About 12 MP, for video calls | Stock module |
-| Display | 3.5 in OLED, 59.5 × 67.5 mm, about 1080 × 1224 (460 ppi), 60 Hz, about 1,500 nits outdoors, no touch layer, slim borders | A custom cut from a small-OLED maker. The nearest stock panels are flip-phone cover screens |
+| Display | 3.92 in OLED, 65.4 × 75.1 mm, 1080 × 1240 (419 ppi), 60 Hz, touch layer present but off in our interface, slim borders | A stock panel sold by several display makers, touch layer included. It replaced a custom 3.5 in cut and set the size of the phone. Its brightness still has to be checked against the 1,500 nit outdoor target |
 | HDR video | HDR up to 4K60 | Dolby Vision (licensed) or HLG (free) |
 | Fingerprint | On the power button | Side-key capacitive sensor |
 | Haptics | Strong, crisp clicks | X-axis linear resonant actuator, the large kind |
@@ -45,7 +45,8 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 | Speakers | Earpiece and base speaker, everyday quality | Stock micro-speaker modules |
 | Radios | 5G, Wi-Fi 6E or 7, Bluetooth, NFC, dual-band GPS | Mostly in the chip, plus an eSIM chip |
 | USB-C | USB 3 (10 Gb/s) | Needs a chip with USB 3 |
-| Battery | 57.5 × 54.5 × 4 mm, about 2,250 mAh | Custom lithium-ion pouch cell from a cell maker |
+| Battery | 64 × 62.4 × 4 mm, about 2,850 mAh | Custom lithium-ion pouch cell from a cell maker |
+| Cover screen | 1.91 in OLED strip, 44 × 20 mm, 536 × 240, no touch | A stock part. One seller lists it as end of life, so check supply or pick an equivalent strip |
 
 ### Body
 
@@ -66,29 +67,28 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 - Aluminium spreads heat well; titanium is poor at it, which is why flagship phones have been moving from titanium back to aluminium (see Heat).
 - The battery door screws are stainless steel, threaded into steel inserts so repeated battery swaps do not wear the aluminium threads.
 - **Bronze was considered** for its patina. It was dropped because it is heavy, can mark damp skin while new, and ages unpredictably from phone to phone.
-- **No antenna lines.** A metal shell needs gaps for the radios, but instead of adding bands across the body the antennas use gaps the phone already has:
-  - **Hinge joints:** antennas sit at the hinge end of each half, behind the joint where it meets the spine. That joint is already a visible break, so nothing new shows. The hinge end is one end of the phone when shut and the middle when open.
-  - **Battery door seam:** the hairline seam round the door works as a slot antenna at the base end, the far end of the phone when open. The door sits on its gasket, and insulating bushes on the screws keep it isolated from the frame.
-  - The gaps are filled with polymer tinted to match the aluminium.
-  - Two antenna areas at opposite ends give the diversity a phone needs: if a hand covers one, the other still works.
-  - Thin, colour-matched bands remain the fallback if radio testing shows the hidden gaps are not enough.
+- **Radios: a glass band and four small breaks.** An aluminium shell blocks radio. The first plan hid every antenna (in the hinge joints and the battery door seam, with no visible lines), which was too risky to build on. Now there are two visible features, placed symmetrically:
+  - **Glass band:** a flush band of black glass, 67 × 39 mm, across the far end of the screen half's back, so the lid stays more than half metal. It mirrors the battery door's outline on the other half. Antennas and the contactless coil sit behind it, round the cover screen, and it also covers the camera and the flash (see Outside).
+  - **Breaks:** each half has two 1 mm breaks in its metal edge, one each side, 29 mm from its far end, filled with plastic in the body colour. They free the far-end stretch of each frame to work as an antenna. They sit clear of the side controls. On the screen half they run into the side of the band; on the keyboard half they mirror them and meet the battery door seam.
+  - Open, the two antenna ends are at opposite ends of the phone, so a hand over one leaves the other working. Shut, they sit together at the end away from the hinge, which needs testing in a pocket.
+  - This is a starting layout for an antenna engineer to confirm, not a verified design. The hinge joints remain available for a further antenna.
 - **Water and dust:** IP68, to the same depth and time as current flagship phones. Seals: a gasket under the battery door, a gasket on the card tray, O-rings on both switches and the zoom slider, mesh membranes behind the speaker and microphone holes, a sealed USB-C port.
 
 ### Inside, top half
 
-- One sheet of glass over the whole inner face, recessed 0.65 mm inside the screen half's own edge (a 2.1 mm wide lip), so it never touches the table when the open phone lies face down.
-- 3.5 in OLED display, 59.5 × 67.5 mm, **no touch layer**, stretched as far as it goes without a camera hole:
-  - **Sides 3 mm:** the strip covered by the screen half's lip, with a little glass showing between it and the screen.
-  - **Ends 5.5 mm, equal top and bottom** (symmetry): set by the front camera at the far end.
+- One sheet of glass over the whole inner face, recessed 0.65 mm inside the screen half's own edge (a 1.7 mm wide lip), so it never touches the table when the open phone lies face down.
+- 3.92 in OLED display, 65.4 × 75.1 mm, 1080 × 1240, a stock part with its **touch layer off in our interface**, and no camera hole:
+  - **Sides 3.3 mm:** the 1.7 mm lip, then 1.6 mm of glass border that covers the panel's own edge and the glass seal.
+  - **Ends 5.6 mm, equal top and bottom** (symmetry): the front camera sits in the far-end border. Still to check against the supplier's drawing: the panel's connector tail needs room at one end.
 - Front camera for video calls on the centre line above the screen, with the proximity and light sensors either side. No punch-hole: the screen stays whole.
-- The earpiece is a slit in the far-end edge, just behind the glass, so the face is free for the screen.
+- The earpiece is a 10 mm slit between the far edge of the glass and the lip, on the centre line above the front camera, so it faces the ear. An earlier slit in the far-end edge fired upwards, away from the ear.
 - Proximity and ambient light sensors under the glass, either side of the front camera. The proximity sensor makes the keys ignore your cheek on a call.
 
 ### Inside, bottom half
 
-- Navigation row: the clickable low-profile joystick (a slide pad, so it clears the screen when shut) is the focal control, 12.4 mm across, between two small pill keys (12 × 6.5 mm, as tall as a letter key), each centred between the joystick ring and the keyboard edge. Back has a printed **◁** and Menu a printed **□**, so the row reads triangle, circle, square, mirrored about the centre line. Keys physically shaped as a triangle and a square were tried and rejected. The shapes are the legends. It sits just above the number row.
+- Navigation row: the clickable low-profile joystick (a slide pad, so it clears the screen when shut) is the focal control, 13.8 mm across, between two small pill keys (13.3 × 7.2 mm, as tall as a letter key), each centred between the joystick ring and the keyboard edge. Back has a printed **◁** and Menu a printed **□**, so the row reads triangle, circle, square, mirrored about the centre line. Keys physically shaped as a triangle and a square were tried and rejected. The shapes are the legends. It sits just above the number row.
 - 44 keys: a full **number row** (1 to 0) above a QWERTY. Letters and digits are printed. The bottom-left key switches to symbols.
-- **Near-square keys in the thumb zone.** Keys are 5.1 mm wide on a 5.8 mm pitch and 6.5 mm tall on a 7.5 mm row pitch, at least 1.5 mm clear of the frame. Earlier keys were 9.2 mm tall on 11.1 mm rows, which spread the keyboard over 68 mm and put Back, joystick and Menu 62 to 74 mm from the base, beyond a comfortable thumb reach. Now the whole block (navigation row, five rows) is 51 mm long, built up from the base: the bottom row is 6 mm from the base edge and the navigation row 45 to 57 mm.
+- **Near-square keys in the thumb zone.** Keys are 5.7 mm wide on a 6.4 mm pitch and 7.2 mm tall on an 8.3 mm row pitch, at least 1.5 mm clear of the frame. Earlier keys were 9.2 mm tall on 11.1 mm rows, which spread the keyboard over 68 mm and put Back, joystick and Menu 62 to 74 mm from the base, beyond a comfortable thumb reach. The fix was near-square keys, built up from the base. When the body grew for the stock screen, the keyboard grew 11% with it, keeping its proportions: the whole block (navigation row, five rows) is now 57 mm long, the bottom row 6.5 mm from the base edge and the navigation row 49 to 64 mm (it was 45 to 57 mm). The joystick is 5.5 mm further from the base than before, so thumb reach is the first thing to check on the mock-up.
 - Microphone centred below the keys.
 - **Talk and make keys:** two rows of four wide keys above the navigation row, each marked with a plain outlined shape. Together they spell out the phone's purpose: talk on top, make below.
 
@@ -103,10 +103,10 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 | Make | Lines | Note: straight to a blank page |
 | Make | Diamond | Yours to assign |
 
-  They cost no battery (they use the keyboard layer). Being the furthest keys from the base, they suit occasional, deliberate presses, never typing. A front speaker was considered for this space but would cost about 400 mAh of battery. Every shape means one thing: triangle and square belong to Back and Menu only.
+  They cost no battery (they use the keyboard layer). Being the furthest keys from the base, they suit occasional, deliberate presses, never typing. A screen's main action (Send, the shutter, End) is therefore never only up there: the joystick click, or Enter while typing, always does it from the thumb zone. A front speaker was considered for this space but would cost about 400 mAh of battery. Every shape means one thing: triangle and square belong to Back and Menu only.
 - **Sculpted keys and frets** (from the research below): on the typing rows each key tilts slightly towards the centre of the keyboard, raised at its outer edge, so each thumb meets its keys squarely and can find them by feel. Thin frets in the body colour run between the rows, 0.3 mm tall: they separate the rows so a thumb does not catch two at once, and give a line to feel for without looking. This is long-standing keyboard-phone practice rather than a measured result.
-- **The body's edge is the lip, on both halves:** each half's outer wall rises 0.65 mm above its inner face, with the same rounded edge as the rest of the body, so the keyboard sits recessed in the keyboard half and the glass in the screen half. The lips are the same height, so shut the two halves look equally thick (symmetry), and they meet at one even 0.3 mm seam all round, with four soft bumpers between them. The screen sits 0.7 mm clear of the keys. The keyboard lip is 2.8 mm wide (keys keep 1.5 mm clear of it); the screen lip is 2.1 mm, to stay clear of the front camera. Tried and dropped: a separate raised frame set just inside the keyboard half's edge (it looked added on), and a single 1.3 mm lip on the keyboard half alone (it made that half look thicker than the screen half).
-- **Thumb notch:** at the centre of the base end, both lips dip in a matching smooth 14 mm scoop, leaving about a 1 mm opening when shut, so a thumb can lift the screen half. It sits on the centre line, above the USB-C port.
+- **The body's edge is the lip, on both halves:** each half's outer wall rises 0.65 mm above its inner face, with the same rounded edge as the rest of the body, so the keyboard sits recessed in the keyboard half and the glass in the screen half. The lips are the same height, so shut the two halves look equally thick (symmetry), and they meet at one even 0.3 mm seam all round, with four soft bumpers between them. The screen sits 0.7 mm clear of the keys. The keyboard lip is 2.8 mm wide (keys keep 1.5 mm clear of it); the screen lip is 1.7 mm, leaving 1.6 mm of glass beyond the pixels for the panel's edge and the glass seal. Tried and dropped: a separate raised frame set just inside the keyboard half's edge (it looked added on), and a single 1.3 mm lip on the keyboard half alone (it made that half look thicker than the screen half).
+- **Thumb notch:** at the centre of the base end, the keyboard half's lip dips in a smooth 14 mm scoop down to the deck, leaving about a 1 mm opening under the screen half's lip when shut, so a thumb can catch that lip and lift. The screen half's lip stays whole there, because the earpiece sits in it. It sits on the centre line, above the USB-C port.
 - **Keycaps:** double-shot PBT. The legend is moulded through the key in a second plastic, so it can never wear off, and PBT does not go shiny with use: the keyboard ages as well as the body. The backlight shines through the legends.
 - **Legibility:** every legend has at least 4.5:1 contrast against its key, so it reads in daylight. The tinted legends first matched the reference photos at only 2.0 to 2.4:1 and were darkened, keeping their tint; the keyboard backlight covers the dark.
 
@@ -143,8 +143,8 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 
 | | |
 |---|---|
-| Cell | 57.5 × 54.5 mm, about 4 mm thick, nearly the full width of the bay |
-| Capacity | About 2,250 mAh (estimate) |
+| Cell | 64 × 62.4 mm, about 4 mm thick, nearly the full width of the bay |
+| Capacity | About 2,850 mAh (estimate) |
 | Below it | A 34 × 5 mm sub-board for USB-C and the speaker |
 
 ### Heat
@@ -178,20 +178,21 @@ Pro-level cooling (memory beside the chip, a metal-over-foam pad, a large vapour
 
 ### Ergonomics
 
-- **Width: 65.5 mm, halves 6:5.** At the original 56 mm, ten keys per row gave a 5.0 mm pitch with the outer keys only 0.2 mm from the raised frame, which looked jammed and was cramped for thumbs. Widening to 60 mm (golden proportion kept) gave 5.2 mm. Research on keyboard phones showed width matters most (the best-loved ones were about 67 to 72 mm), so the phone was widened again to 65.5 mm, keeping its 82 mm closed length: each half is now exactly 6:5 and the golden proportion was retired. Keys have a 5.8 mm pitch, 1.5 mm clear of the frame:
+- **Width: 72 mm, halves 6:5.** At the original 56 mm, ten keys per row gave a 5.0 mm pitch with the outer keys only 0.2 mm from the raised frame, which looked jammed and was cramped for thumbs. Widening to 60 mm (golden proportion kept) gave 5.2 mm. Research on keyboard phones showed width matters most (the best-loved ones were about 67 to 72 mm), so the phone was widened again to 65.5 mm, keeping its 82 mm closed length: each half became exactly 6:5 and the golden proportion was retired. In December 2026 the screen changed from a custom 3.5 in cut to a stock 3.92 in panel, and the body grew around it to 72 × 86.4 mm per half, still exactly 6:5 and at the top of the width range the research favoured. Keys have a 6.4 mm pitch, 1.5 mm clear of the frame:
 
 | Width | Key pitch | Clear of frame | Closed | Open |
 |---|---|---|---|---|
 | 56 mm (old) | 5.0 mm | 0.2 mm | 77 × 56 mm | 147 mm |
 | 60 mm (φ²) | 5.2 mm | 1.5 mm | 82 × 60 mm | 157 mm |
-| **65.5 mm (chosen, 6:5)** | **5.8 mm** | **1.5 mm** | **82 × 65.5 mm** | **157 mm** |
+| 65.5 mm (6:5, custom screen) | 5.8 mm | 1.5 mm | 82 × 65.5 mm | 157 mm |
 | 64 mm | 5.6 mm | 1.5 mm | 88 × 64 mm | 168 mm |
+| **72 mm (chosen, 6:5, stock screen)** | **6.4 mm** | **1.5 mm** | **90 × 72 mm** | **173 mm** |
 
-- The wider body also gave a bigger screen (3.5 in) and battery (about 2,250 mAh).
-- **Confirm by hand:** print a keyboard mock-up at 65.5 mm and type on it (speed, errors, thumb strain) before tooling.
+- The wider body also gave a bigger screen (3.92 in) and battery (about 2,850 mAh).
+- **Confirm by hand:** print a keyboard mock-up at 72 mm and type on it (speed, errors, thumb strain) before tooling.
 - The mock-up also tests the weight and balance in the hand, reaching the zoom slider and power button, and the edges of the battery door.
 - **What keyboard phones teach (research, November 2026):**
-  - The best-loved keyboard phones were wider than this one (about 67 to 72 mm), and the most praised one gained its reputation partly by widening its keyboard. Width is the single biggest factor, which is why the phone went from 60 to 65.5 mm.
+  - The best-loved keyboard phones were wider than this one (about 67 to 72 mm), and the most praised one gained its reputation partly by widening its keyboard. Width is the single biggest factor, which is why the phone went from 60 to 65.5 mm, and part of why growing to 72 mm for the stock screen was an easy choice.
   - Those keyboards had four rows and put digits on a phone-style 3×3 block of letter keys. This phone keeps a dedicated number row by choice, accepting one more row of thumb travel.
   - Comfort came from sculpted keys angled towards each thumb, frets between rows, and a light, fast press, more than from key count. This phone adopts the first two; the third is for the key mechanism supplier.
   - Thumb travel is what slows typing; models of two-thumb typing reward short distances and alternating thumbs. Hence the compact block in the thumb zone and the shortcut rows at the far end.
@@ -200,14 +201,20 @@ Pro-level cooling (memory beside the chip, a metal-over-foam pad, a large vapour
 
 ### Outside
 
-- Almost nothing: one flush rear camera with a flash and a microphone either side of it, and an aluminium spine over the hinge. No antenna lines.
+- Very little: a band of black glass across the far end of the screen half's back, four hairline breaks in the metal edges (see Materials), and an aluminium spine over the hinge.
+- The glass band holds the flush rear camera, with a flash and a microphone either side of it, and the cover screen.
+- **Cover screen:** a 1.91 in OLED strip, 44 × 20 mm, 536 × 240, a stock part, on the centre line between the camera and the inner edge of the band. No touch, like the rest of the phone. It is invisible until it lights, and reads upright with the hinge held up. It does two things so far:
+  - **Caller:** shut, it shows who is calling, or a missed call.
+  - **Viewfinder:** it shows what the rear camera sees, so the good camera can film or photograph you. This answers the old gap that the front camera is only good enough for calls. Opened to 90° the phone stands on its keyboard half as its own tripod.
+  - Other uses are still to be chosen. The rule: it shows something you asked for or a person reaching you, never a feed to check.
+- It replaced a one-line caller screen (22 × 6 mm), tried first. Before that the outside had no screen at all.
 - The back of the keyboard half is the battery door: a hairline seam and two flush Torx screws at the far end.
 - Base edge: USB-C (USB 3) in the centre, with five holes on each side (speaker on the right, microphone behind the left).
 - Top edge: one microphone.
 
 ### Hinge
 
-- Hidden hinge with a full-width aluminium spine cover that turns at half the hinge angle. A graphite heat pipe runs through it (see Heat).
+- Hidden hinge with a full-width aluminium spine cover that turns at half the hinge angle. A graphite strip runs through it (see Heat).
 - The spine is a solid, rounded barrel in the body colour, with a D-shaped section and rounded ends, so shut it reads as part of the body: it runs flush into both backs and leaves only a 1 mm seam beside the halves' hinge ends. It is flattened (elliptical), standing only 3.5 mm proud of the hinge end instead of a full 8.3 mm half-round. Open flat, it tucks just below the inner faces.
 - 0° to 180°, holds any angle. Opens flat so the phone works as a normal camera.
 - 1.6 mm gap between the halves when closed.
@@ -229,7 +236,7 @@ A larger 1/1.28" sensor (as in current flagship phones) was considered; it needs
 - **Everyday processing, on purpose.** The lens and sensor above are good; the processing behind them is at entry-level flagship level, not Pro. No professional formats (raw or intermediate codecs), log, ACES or genlock: those need a Pro chip and heavy cooling, and belong to a studio camera.
 - Video: 4K HDR at 24 to 60 fps, strong electronic stabilisation on top of the optical, 8 MP stills while recording 4K.
 - Four microphones; spatial and stereo recording; wind noise reduction.
-- Stereo speakers (top-edge earpiece slit plus base-edge grille), at entry-level phone quality on purpose.
+- Stereo speakers (earpiece slit in the lip plus base-edge grille), at entry-level phone quality on purpose.
 
 ### Calls
 
@@ -243,16 +250,17 @@ Not designed yet:
 
 **Software** (foundation decided; see `SOFTWARE.md`)
 - Google-certified Android with our own touch-free "ink" interface, a short curated list of third-party apps (WhatsApp, Signal, banking and two-factor, maps and rides) and a links-only browser.
-- Open: Google certification for a phone with no touchscreen; the chip vendor's update commitment; testing the curated apps without touch; email; screen-by-screen interface design.
+- Decided: the panel keeps a touch layer so the phone can be certified (Google requires touchscreen input on a handheld). It is off in our interface and on only inside curated third-party apps.
+- Open: confirming that with Google, and its minimum screen size rule; the chip vendor's update commitment; testing the curated apps; email; screen-by-screen interface design.
 
 **Hardware**
-- Battery life on about 2,250 mAh, especially for 4K recording.
+- Battery life on about 2,850 mAh, especially for 4K recording.
 - Confirm on a prototype that graphite spreading is enough for 30 minutes of 4K60, and how warm the keys get.
-- Radio performance of the hidden antennas (hinge joints and door seam), especially with the phone shut in a pocket.
+- Radio performance of the glass band and frame antennas, confirmed by an antenna engineer, especially with the phone shut in a pocket.
 - Dent resistance of the aluminium spine and edges after drops.
 
 **Use**
-- A keyboard mock-up at 65.5 mm to confirm the width by hand.
+- A keyboard mock-up at 72 mm to confirm the width and the thumb reach by hand.
 - Vlogging (the front camera is only rated for calls) and a tripod mount. One idea: a clip-on cage with a tripod thread that also acts as an extra heat sink for long shoots.
 
 **Name and identity (working idea)**

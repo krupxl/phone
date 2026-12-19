@@ -104,7 +104,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
 <div class="wrap">
   <header>
     <h1>QWERTY Flip Concept</h1>
-    <p>A phone for communication and creation, not consumption. No touchscreen and nothing to swipe: a screen on the inside top, a QWERTY keyboard and joystick on the inside bottom, and a camera-style zoom slider on the side. A good camera and mics for making things; everyday speakers.</p>
+    <p>A phone for communication and creation, not consumption. Nothing to touch or swipe in its own interface: a screen on the inside top, a QWERTY keyboard and joystick on the inside bottom, and a camera-style zoom slider on the side. A good camera and mics for making things; everyday speakers.</p>
   </header>
 
   <section class="stage" id="stage" aria-label="3D model of the flip phone">
@@ -158,7 +158,9 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     </div>
     <div class="group">
       <button class="btn" type="button" id="callmode" aria-pressed="false">On a call</button>
+      <button class="btn" type="button" id="incoming" aria-pressed="false">Incoming call</button>
       <button class="btn" type="button" id="missed" aria-pressed="false">Missed call</button>
+      <button class="btn" type="button" id="viewfinder" aria-pressed="false">Cover viewfinder</button>
       <button class="btn" type="button" id="battery" aria-pressed="false">Battery door off</button>
       <button class="btn" type="button" id="spin" aria-pressed="true">Turntable</button>
     </div>
@@ -167,7 +169,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   <section class="specs" aria-label="Specification">
     <div class="spec">
       <h2>Outside</h2>
-      <p>Almost nothing: one flush camera with a flash near the top of the back, and an aluminium spine over the hinge. No antenna lines: the radios use the hinge joints and the battery door seam. No screen or logo. The back of the keyboard half is the one battery door, hooked in at the hinge end and held by two flush Torx screws. Right edge: a fingerprint power button and a spring-return zoom slider. Left edge, mirroring them: a silent switch and a connection switch, and on the screen half, opposite the connection switch, the SIM and microSD tray. USB-C, a mic and a speaker grille on the base edge. Open it flat to 180° and it shoots like a normal phone.</p>
+      <p>Very little: a band of black glass across the far end of the screen half's back, and an aluminium spine over the hinge. The band is the window the radios work through, and it holds the flush camera, the flash and a small cover screen with no touch: it shows who is calling when the phone is shut, and works as a viewfinder so the main camera can film you. Four hairline breaks in the metal edges, in the body colour, let the frame work as antennas. No logo. The back of the keyboard half is the one battery door, hooked in at the hinge end and held by two flush Torx screws. Right edge: a fingerprint power button and a spring-return zoom slider. Left edge, mirroring them: a silent switch and a connection switch, and on the screen half, opposite the connection switch, the SIM and microSD tray. USB-C, a mic and a speaker grille on the base edge. Open it flat to 180° and it shoots like a normal phone.</p>
     </div>
     <div class="spec">
       <h2>Camera</h2>
@@ -182,7 +184,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     <div class="spec">
       <h2>Controls</h2>
       <dl class="dims">
-        <dt>Touch</dt><dd>None. No touchscreen, no swiping</dd>
+        <dt>Touch</dt><dd>Off in our interface: no touch, no swiping. On only inside curated third-party apps</dd>
         <dt>Joystick</dt><dd>Move and click to select; shutter in the camera</dd>
         <dt>Zoom</dt><dd>Spring-return slider, halfway down the right edge of the keyboard half, opposite the connection switch. Slide either way, it springs back to centre; hold to keep going. Under your thumb in portrait, under your index finger in landscape. Zoom in the camera, volume elsewhere</dd>
         <dt>Power</dt><dd>Fingerprint power button, right edge opposite the silent switch. Rest your thumb as you open the lid to unlock; hold to switch off or call for help</dd>
@@ -194,7 +196,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
         <dt>Keys</dt><dd>44 (numbers and QWERTY), 4 make keys, 4 talk keys</dd>
         <dt>Talk keys</dt><dd>Plus: Call. Dash: Message. Hexagon: Contacts. Star: Favourites</dd>
         <dt>Make keys</dt><dd>Lens: Camera. Wave: hold for a voice note. Lines: Note. Diamond: yours to assign</dd>
-        <dt>Navigation</dt><dd>A large 12.4 mm joystick between two small pill keys with a printed triangle (Back) and square (Menu)</dd>
+        <dt>Navigation</dt><dd>A large 13.8 mm joystick between two small pill keys with a printed triangle (Back) and square (Menu)</dd>
         <dt>Feel</dt><dd>Sculpted keys angled towards the centre; thin frets between rows</dd>
       </dl>
     </div>
@@ -232,7 +234,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     <div class="spec">
       <h2>Battery and cards</h2>
       <dl class="dims">
-        <dt>Battery</dt><dd>User-replaceable, 57.5 × 54.5 mm, about 2,250 mAh (estimate). It fills the keyboard half, so the phone is bottom-heavy</dd>
+        <dt>Battery</dt><dd>User-replaceable, 64 × 62.4 mm, about 2,850 mAh (estimate). It fills the keyboard half, so the phone is bottom-heavy</dd>
         <dt>Board</dt><dd>Main board in the screen half beside the card reader; a small sub-board for USB-C and the speaker at the base</dd>
         <dt>Door</dt><dd>The whole back of the keyboard half, hooked under the frame at the hinge end and clamped by two flush Torx T5 screws, so a drop cannot knock it off. Gasket underneath; the cell lifts out by a pull tab, no glue</dd>
         <dt>Tool</dt><dd>T5 bit, in any precision screwdriver set</dd>
@@ -261,7 +263,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     </div>
     <div class="spec">
       <h2>Inside, top half</h2>
-      <p>One sheet of glass over the whole face. Under it, a 3.5 in OLED display with no touch layer, 59.5 × 67.5 mm, stretched to slim 3 mm sides and equal 5.5 mm ends, with the front camera on the centre line above it. The earpiece is a slit in the top edge, not on the glass.</p>
+      <p>One sheet of glass over the whole face. Under it, a stock 3.92 in OLED display (touch off in our interface), 65.4 × 75.1 mm, with slim 3.3 mm sides and equal 5.6 mm ends, with the front camera on the centre line above it. The earpiece is a slit between the glass and the lip above the camera, facing the ear.</p>
     </div>
     <div class="spec">
       <h2>Inside, bottom half</h2>
@@ -270,18 +272,18 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     <div class="spec">
       <h2>Size</h2>
       <dl class="dims">
-        <dt>Closed</dt><dd>82 × 65.5 × 17 mm, flush camera</dd>
+        <dt>Closed</dt><dd>90 × 72 × 17 mm, flush camera</dd>
         <dt>Clearance</dt><dd>Screen sits 0.7 mm clear of the keys when shut</dd>
-        <dt>Open flat</dt><dd>157 × 65.5 mm</dd>
+        <dt>Open flat</dt><dd>173 × 72 mm</dd>
         <dt>Proportion</dt><dd>Each half 6:5, open 12:5</dd>
-        <dt>Weight</dt><dd>About 160 to 180 g (estimate)</dd>
+        <dt>Weight</dt><dd>About 195 to 215 g (estimate)</dd>
       </dl>
     </div>
     <div class="spec">
       <h2>Hinge</h2>
       <dl class="dims">
         <dt>Type</dt><dd>Hidden, as on current foldables</dd>
-        <dt>Cover</dt><dd>Aluminium spine, graphite heat pipe through it</dd>
+        <dt>Cover</dt><dd>Aluminium spine, graphite strip through it</dd>
         <dt>Inside</dt><dd>100+ parts</dd>
         <dt>Range</dt><dd>0° to 180°, holds any angle</dd>
       </dl>
@@ -354,11 +356,12 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   scene.add(ground);
 
   // ---------- dimensions (1 unit = 1 cm) ----------
-  // proportion: each half is exactly 6:5 (length : width), so open the phone is 12:5. The length is
-  // kept from the earlier golden-proportion design (78.5 mm per half); the width grew to 65.5 mm for
-  // a roomier keyboard, closer to the keyboard phones people loved.
+  // proportion: each half is exactly 6:5 (length : width), so open the phone is 12:5. The size is set
+  // by the screen: a stock 3.92 in OLED (65.4 x 75.1 mm of pixels, 1080 x 1240) instead of a custom
+  // cut. 72 mm wide gives the panel 3.3 mm each side (its own edge, the glass seal and the lip), and
+  // 6:5 then makes each half 86.4 mm long. It was 65.5 x 78.5 mm around a custom 3.5 in panel.
   var PHI = (1 + Math.sqrt(5)) / 2;
-  var L = 6.0 * PHI * PHI / 2, W = L * 5 / 6, T = 0.75, ZP = 0.08, SR = T + ZP, BS = 0.14;
+  var W = 7.2, L = W * 6 / 5, T = 0.75, ZP = 0.08, SR = T + ZP, BS = 0.14;
   // the inside layout was first drawn on a 73.3 mm half; along the length it scales with the phone
   // (KY), across the width the keys use their own pitch (U) so they keep a margin from the frame
   var KY = L / (5.6 * PHI * PHI / 2);
@@ -368,8 +371,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // corner is a clothoid (Euler spiral, curvature rising linearly from 0 to 1/r), a shorter circular
   // arc of radius r, and the mirrored clothoid back out, so curvature never jumps and never
   // overshoots 1/r: r stays the tightest radius on the corner. SMOOTH is the share of the 90 degree
-  // turn handed to the two clothoids (0 = a plain radius; 0.6 = 27 degrees each, like the 60% corner
-  // smoothing of iOS-style continuous corners), which makes the corner start about 1.5 r from its
+  // turn handed to the two clothoids (0 = a plain radius; 0.6 = 27 degrees each), which makes the corner start about 1.5 r from its
   // vertex instead of r. Where a shape is too small for that, smoothing gives way first, then the
   // radius, so pill shapes stay pills.
   var SMOOTH = 0.6, CLOTHOID_PTS = 16;
@@ -507,13 +509,15 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // key pitch: ten keys across, the outer keys 1.5 mm inside the lip
   var GAP = 0.07, U = (W / 2 - BS - 0.14 - 0.15 + GAP / 2) / 5, KEYS = [];
   // vertical layout, built up from the base end so the keys sit in the thumb zone: the keyboard
-  // microphone, then five rows of near-square keys (6.5 mm tall on a 7.5 mm pitch: bottom row, QWERTY
+  // microphone, then five rows of near-square keys (7.2 mm tall on an 8.3 mm pitch: bottom row, QWERTY
   // x3, numbers), then the navigation row just above the numbers, then a row of four make keys and a
   // row of four talk keys nearest the hinge.
-  // the joystick is the focal control: 12.4 mm cap in a recess ring 13.5 mm across
-  var KEY_H = 0.65, ROW_P = 0.75, STICK_R = 0.62, WELL_R = STICK_R + 0.053, NAV_GAP = 0.2;
+  // the joystick is the focal control: 13.8 mm cap in a recess ring 14.9 mm across. Key height, row
+  // pitch, joystick and gaps grew 11% with the body, the same as the key width, so the keyboard keeps
+  // its proportions.
+  var KEY_H = 0.72, ROW_P = 0.83, STICK_R = 0.69, WELL_R = STICK_R + 0.053, NAV_GAP = 0.22;
   var DECK0 = BS + 0.14, DECK1 = L - BS - 0.14;          // inside edges of the lip
-  var KEYS_END = DECK1 - 0.33;                          // bottom edge of the bottom row
+  var KEYS_END = DECK1 - 0.37;                          // bottom edge of the bottom row
   var ROW0 = KEYS_END - 4 * ROW_P - KEY_H / 2;           // number row centre
   var NAV_D = ROW0 - KEY_H / 2 - NAV_GAP - WELL_R;       // navigation row centre
   var rows = [
@@ -554,7 +558,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // triangle and a square were tried and rejected.)
   var PILL_X = (WELL_R + 5 * U) / 2;
   [{ t: 'back', x: -PILL_X }, { t: 'menu', x: PILL_X }].forEach(function (k) {
-    KEYS.push({ t: k.t, x: k.x, d: NAV_D, w: 1.2, h: KEY_H, pill: true });
+    KEYS.push({ t: k.t, x: k.x, d: NAV_D, w: 1.33, h: KEY_H, pill: true });
   });
 
   // key-top texture covers the whole bottom deck; caps sample it by position
@@ -711,10 +715,10 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   }
 
   // ---------- screen texture ----------
-  // screen stretched as far as it goes without a camera hole: 3 mm at the sides (the strip the shut
-  // glass rests on), and equal 5.5 mm at both ends, set by the front camera at the far end
-  var SCREEN_SIDE = 0.3, SCREEN_END = 0.55;
-  var DW = W - 2 * SCREEN_SIDE, D0 = SCREEN_END, DH = L - 2 * SCREEN_END;
+  // the stock 3.92 in panel's pixels, 65.45 x 75.14 mm, centred: 3.3 mm at the sides and equal
+  // 5.6 mm at both ends, with the front camera in the far-end border
+  var DW = 6.545, DH = 7.514;
+  var SCREEN_SIDE = (W - DW) / 2, SCREEN_END = (L - DH) / 2, D0 = SCREEN_END;
   var screenCanvas = document.createElement('canvas');
   screenCanvas.width = 1024; screenCanvas.height = Math.round(1024 * DH / DW);
   var sctx = screenCanvas.getContext('2d');
@@ -722,7 +726,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   screenTex.encoding = THREE.sRGBEncoding; screenTex.anisotropy = maxAniso;
   screenTex.repeat.set(1 / DW, 1 / DH); screenTex.offset.set(0.5, -D0 / DH);
 
-  // the screen follows the designs in screens/ (drawn at 540 x 612; S scales them to this canvas)
+  // the screen follows the designs in screens/ (drawn at 540 x 612, now 540 x 620 for the 1080 x 1240 panel; S scales them to this canvas)
+  var SCR_H = 620;
   var INK = { bg: '#050506', fg: '#efeee9', mute: '#9a998f', dim: '#8f8e89', cell: '#17171a', teal: '#35b3a2', orange: '#ff7a1a', green: '#7cc7a4', red: '#ef8a77' };
   function drawScreen() {
     var g = sctx, w = screenCanvas.width, h = screenCanvas.height, S = w / 540;
@@ -863,7 +868,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   function drawStrip(g, S, txt, rows) {
     var cw = (540 - 32 - 18) / 4, ch = 34;
     rows.forEach(function (row, ri) {
-      var top = 612 - 12 - (2 - ri) * ch - (1 - ri) * 6;
+      var top = SCR_H - 12 - (2 - ri) * ch - (1 - ri) * 6;
       row.forEach(function (c, ci) {
         var x = 16 + ci * (cw + 6), st = c[2];
         var bg = st === 'end' ? INK.red : st === 'go' ? INK.green : st === 'on' ? INK.fg : INK.cell;
@@ -876,7 +881,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   }
 
   function drawSpec(g, S, txt, spec) {
-    var y = 60, stripTop = spec.strip ? 612 - 12 - 2 * 34 - 6 : 612;
+    var y = 60, stripTop = spec.strip ? SCR_H - 12 - 2 * 34 - 6 : SCR_H;
     spec.blocks.forEach(function (b) {
       if (b.t === 'title') {
         txt(b.text, 24, y + b.size * 0.85, b.size, 600, INK.fg);
@@ -982,14 +987,15 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // a separate frame sitting on the deck. The two lips are the same height, so shut the halves look
   // equally thick (symmetry), and they meet at one even 0.3 mm seam all round, with four soft bumpers
   // between them. The screen sits 0.7 mm clear of the key tops (keys stand 0.86 mm proud of the deck).
-  // The keyboard lip is 2.8 mm wide (keys keep 1.5 mm clear of it); the screen lip is 2.1 mm, clear of
-  // the front camera.
-  var RIM_H = 0.065, LIP_W = 0.28, LIP_WT = 0.21, LIP_RI = 0.03;
-  // thumb notch: at the centre of the far end both lips dip in a smooth scoop, 14 mm across, to
-  // 0.3 mm above their faces, so shut there is a 1 mm opening for a thumb to lift the screen half.
+  // The keyboard lip is 2.8 mm wide (keys keep 1.5 mm clear of it); the screen lip is 1.7 mm, which
+  // leaves the glass 1.6 mm beyond the pixels each side: the panel's own 0.9 mm edge plus a 0.7 mm seal.
+  var RIM_H = 0.065, LIP_W = 0.28, LIP_WT = 0.17, LIP_RI = 0.03;
+  // thumb notch: at the centre of the base end the keyboard half's lip dips in a smooth scoop, 14 mm
+  // across, down to the deck, so shut there is a 1 mm opening under the screen half's lip for a thumb
+  // to catch and lift. The screen half's lip stays whole there: the earpiece slit runs along it.
   // On the centre line, clear of the USB-C port below it.
-  var NOTCH_HW = 0.7, NOTCH_H = 0.03;
-  function buildLip(group, shapeAt, lipW, farY) {
+  var NOTCH_HW = 0.7, NOTCH_H = 0.005;
+  function buildLip(group, shapeAt, lipW, farY, notch) {
     // the slab's outline (inset by its bevel) as tessellated by slabGeom
     var S = shapeAt(BS).extractPoints(24).shape;
     var dup = S.length > 1 && S[0].distanceTo(S[S.length - 1]) < 1e-9;
@@ -1040,7 +1046,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     var rings = prof.map(function (p) { return ring(p.d); });
     // lip height along the path: full height, dipping smoothly at the thumb notch
     var hs = rings[0].map(function (p) {
-      if (Math.abs(p.y - farY) > 0.3) return RIM_H;
+      if (!notch || Math.abs(p.y - farY) > 0.3) return RIM_H;
       var u = Math.abs(p.x) / NOTCH_HW;
       if (u >= 1) return RIM_H;
       return NOTCH_H + (RIM_H - NOTCH_H) * (0.5 - 0.5 * Math.cos(Math.PI * u));
@@ -1066,10 +1072,10 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // keyboard half: hinge end at y = 0, far end at y = -L; screen half: hinge end at y = 0, far end at y = L
   buildLip(bottom, function (d) {
     return rrShape(-W / 2 + d, -L + d, W / 2 - d, -d, 0.62 - d, Math.max(0.16 - d, 0.001));
-  }, LIP_W, -L);
+  }, LIP_W, -L, true);
   buildLip(top, function (d) {
     return rrShape(-W / 2 + d, d, W / 2 - d, L - d, Math.max(0.16 - d, 0.001), 0.62 - d);
-  }, LIP_WT, L);
+  }, LIP_WT, L, false);
   // soft bumpers on the keyboard lip, under the screen lip's flat top, bridging the 0.3 mm seam
   var bumperMat = new THREE.MeshStandardMaterial({ color: srgb(0x141415), roughness: 0.95 });
   var bumperGeo = new THREE.CylinderGeometry(0.03, 0.03, 2 * ZP - 2 * RIM_H, 20); bumperGeo.rotateX(Math.PI / 2);
@@ -1087,7 +1093,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   var spineLen = W - 0.2;
   spine.add(new THREE.Mesh(spineGeom(spineLen), shellMat));
 
-  // rear camera and flash, on the outside of the top half
+  // rear camera and flash, on the outside of the top half, under the glass band (built further down)
   var lensMat = new THREE.MeshPhysicalMaterial({ color: srgb(0x07080b), roughness: 0.03, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02 });
   var lensCoreMat = new THREE.MeshPhysicalMaterial({ color: srgb(0x1c2140), roughness: 0.04, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.02 });
   var ringMat = new THREE.MeshStandardMaterial({ color: srgb(0x2a2b2e), roughness: 0.32, metalness: 0.75 });
@@ -1099,24 +1105,24 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // module clears the front camera module inside the screen half
   var camY = L - 1.2;
   var ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.4, 64), ringMat);
-  ring.rotation.y = Math.PI; ring.position.set(0, camY, -T - 0.001); top.add(ring);
+  ring.rotation.y = Math.PI; ring.position.set(0, camY, -T - 0.003); top.add(ring);
   var bezel = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.36, 64), holeMat);
-  bezel.rotation.y = Math.PI; bezel.position.set(0, camY, -T - 0.001); top.add(bezel);
+  bezel.rotation.y = Math.PI; bezel.position.set(0, camY, -T - 0.003); top.add(bezel);
   var lens = new THREE.Mesh(new THREE.CircleGeometry(0.32, 64), lensMat);
-  lens.rotation.y = Math.PI; lens.position.set(0, camY, -T - 0.002); top.add(lens);
+  lens.rotation.y = Math.PI; lens.position.set(0, camY, -T - 0.004); top.add(lens);
   var lensCore = new THREE.Mesh(new THREE.CircleGeometry(0.14, 48), lensCoreMat);
-  lensCore.rotation.y = Math.PI; lensCore.position.set(0, camY, -T - 0.003); top.add(lensCore);
+  lensCore.rotation.y = Math.PI; lensCore.position.set(0, camY, -T - 0.005); top.add(lensCore);
   // flash: a 3.6 mm window (white LED plus the low-power colour LED) in a thin dark bezel,
   // 2.6 mm clear of the camera ring, the usual size for a phone flash
   var flash = new THREE.Mesh(new THREE.CircleGeometry(0.18, 48), flashMat);
-  flash.rotation.y = Math.PI; flash.position.set(0.85, camY, -T - 0.002); top.add(flash);
+  flash.rotation.y = Math.PI; flash.position.set(0.85, camY, -T - 0.004); top.add(flash);
   var flashBezel = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.2, 48), holeMat);
-  flashBezel.rotation.y = Math.PI; flashBezel.position.set(0.85, camY, -T - 0.002); top.add(flashBezel);
+  flashBezel.rotation.y = Math.PI; flashBezel.position.set(0.85, camY, -T - 0.004); top.add(flashBezel);
 
   // four mics: deck chin (added later), base edge, back beside the camera, top edge
   var micGeo = new THREE.CircleGeometry(0.035, 20);
   var rearMic = new THREE.Mesh(micGeo, holeMat);
-  rearMic.rotation.y = Math.PI; rearMic.position.set(-0.85, camY, -T - 0.002); top.add(rearMic);
+  rearMic.rotation.y = Math.PI; rearMic.position.set(-0.85, camY, -T - 0.004); top.add(rearMic);
   var topMic = new THREE.Mesh(micGeo, holeMat);
   topMic.rotation.x = -Math.PI / 2; topMic.position.set(0, L + 0.003, -T / 2); top.add(topMic);
 
@@ -1127,6 +1133,104 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // screwdriver set. A gasket under the door seals the bay, and the cell lifts out by a pull tab:
   // no glue, no prying.
   var DOOR_X = W / 2 - BS - 0.1, DOOR_HINGE = BS + 0.3, DOOR_RT = 0.06, DOOR_RF = 0.62 - BS - 0.1;
+
+  // ---------- glass band: the radio window, and the cover screen ----------
+  // A flush band of black glass across the far end of the screen half's back, the mirror of the
+  // battery door's outline on the other half (same inset, same corners). An all-aluminium shell
+  // blocks radio, so the antennas and the contactless coil sit behind this glass, in the margins
+  // round the cover screen. It also covers the camera and flash. The rear microphone is a small hole
+  // through it. The band is 39 mm tall, so the lid stays more than half metal.
+  var BAND_Y0 = L - 4.15, BAND_Y1 = L - BS - 0.1, BAND_Z = -T - 0.002, BREAK_Y = L - 2.9;
+  function bandOutline(inset) {
+    return rrShape(-DOOR_X + inset, BAND_Y0 + inset, DOOR_X - inset, BAND_Y1 - inset, Math.max(DOOR_RT - inset, 0.01), Math.max(DOOR_RF - inset, 0.01));
+  }
+  var bandSeam = bandOutline(-0.014); bandSeam.holes.push(bandOutline(0));
+  var bandSeamMesh = new THREE.Mesh(new THREE.ShapeGeometry(bandSeam, 24), holeMat);
+  bandSeamMesh.rotation.y = Math.PI; bandSeamMesh.position.z = -T - 0.001; top.add(bandSeamMesh);
+  var bandMat = new THREE.MeshPhysicalMaterial({ color: srgb(0x08090b), roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03 });
+  var bandMesh = new THREE.Mesh(new THREE.ShapeGeometry(bandOutline(0), 24), bandMat);
+  bandMesh.rotation.y = Math.PI; bandMesh.position.z = BAND_Z; top.add(bandMesh);
+
+  // cover screen: a stock 1.91 in OLED strip, 536 x 240, 44.2 x 19.8 mm of pixels, with no touch
+  // layer, on the centre line between the camera and the inner edge of the band. Off (black under
+  // black glass) until it has something to show: who is calling, a missed call, or the viewfinder,
+  // so the rear camera can frame whoever it is pointing at, including you.
+  var COVER_W = 4.422, COVER_H = 1.98, COVER_Y = L - 2.94;
+  var coverCanvas = document.createElement('canvas'); coverCanvas.width = 1072; coverCanvas.height = 480;
+  var coverTex = new THREE.CanvasTexture(coverCanvas);
+  coverTex.encoding = THREE.sRGBEncoding; coverTex.anisotropy = maxAniso;
+  var coverMat = new THREE.MeshBasicMaterial({ map: coverTex, transparent: true });
+  coverMat.toneMapped = false;
+  var coverMesh = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(-COVER_W / 2, -COVER_H / 2, COVER_W / 2, COVER_H / 2, 0.1, 0.1), 8), coverMat);
+  (function () {   // ShapeGeometry gives uv in shape units: map them onto the canvas
+    var uv = coverMesh.geometry.attributes.uv;
+    for (var k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / COVER_W + 0.5, uv.getY(k) / COVER_H + 0.5);
+  })();
+  // turned to read upright when the shut phone is held hinge up
+  coverMesh.rotation.set(0, Math.PI, Math.PI); coverMesh.position.set(0, COVER_Y, -T - 0.003); top.add(coverMesh);
+  var incoming = false, viewfinder = false;
+  function drawCover() {
+    var g = coverCanvas.getContext('2d'), w = coverCanvas.width, h = coverCanvas.height;
+    g.clearRect(0, 0, w, h);
+    coverMesh.visible = incoming || missed || viewfinder;
+    if (!coverMesh.visible) { coverTex.needsUpdate = true; return; }
+    var F = '"Instrument Sans", system-ui, sans-serif';
+    g.textBaseline = 'middle';
+    if (viewfinder) {
+      // a stand-in for the live picture: a head and shoulders against a soft background
+      var bg = g.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#5d6f78'); bg.addColorStop(1, '#2c3338');
+      g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#c9b3a2'; g.beginPath(); g.arc(w / 2, h * 0.42, h * 0.2, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#2f4553'; g.beginPath(); g.ellipse(w / 2, h * 1.08, h * 0.46, h * 0.44, 0, 0, Math.PI * 2); g.fill();
+      // 4:3 photo frame marks, and the two things worth knowing: zoom and mode
+      var fw = h * 4 / 3 * 0.9, fh = h * 0.9, fx = (w - fw) / 2, fy = (h - fh) / 2, c = 34;
+      g.strokeStyle = '#f2f1ec'; g.lineWidth = 5; g.beginPath();
+      [[fx, fy, 1, 1], [fx + fw, fy, -1, 1], [fx, fy + fh, 1, -1], [fx + fw, fy + fh, -1, -1]].forEach(function (q) {
+        g.moveTo(q[0] + q[2] * c, q[1]); g.lineTo(q[0], q[1]); g.lineTo(q[0], q[1] + q[3] * c);
+      });
+      g.stroke();
+      g.fillStyle = '#f2f1ec'; g.font = '600 44px ' + F;
+      g.textAlign = 'left'; g.fillText('Photo', 36, h / 2);
+      g.textAlign = 'right'; g.fillText('1×', w - 36, h / 2);
+    } else {
+      g.textAlign = 'center';
+      g.fillStyle = '#9a998f'; g.font = '500 54px ' + F;
+      g.fillText(incoming ? 'Incoming call' : 'Missed call', w / 2, h * 0.3);
+      g.fillStyle = '#f2f1ec'; g.font = '600 124px ' + F;
+      g.fillText('Maya Patel', w / 2, h * 0.64);
+    }
+    coverTex.needsUpdate = true;
+  }
+  drawCover();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCover);
+
+  // antenna breaks: an aluminium frame only works as an antenna if a length of it is cut free. Each
+  // half has two 1 mm breaks, filled with plastic in the body colour, one on each side edge 29 mm
+  // from its far end, clear of the side controls. On the screen half they run into the side of the
+  // glass band; on the keyboard half they mirror them and meet the battery door's seam. Each runs from the back, round
+  // the edge and over the lip, so the far-end stretch of frame is electrically separate.
+  var breakMat = new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0, side: THREE.DoubleSide });
+  function buildBreak(group, sx, y0, lipW) {
+    var e = 0.0025, pts = [], k, a, SEG = 8, backIn = W / 2 - DOOR_X + 0.014;
+    pts.push([backIn, -T - e]);
+    for (k = 0; k <= SEG; k++) { a = k / SEG * Math.PI / 2; pts.push([BS - (BS + e) * Math.sin(a), -T + BS - (BS + e) * Math.cos(a)]); }
+    for (k = 0; k <= SEG; k++) { a = k / SEG * Math.PI / 2; pts.push([BS - (BS + e) * Math.cos(a), RIM_H - BS + (BS + e) * Math.sin(a)]); }
+    for (k = 0; k <= SEG; k++) { a = k / SEG * Math.PI / 2; pts.push([lipW - LIP_RI + (LIP_RI + e) * Math.sin(a), RIM_H - LIP_RI + (LIP_RI + e) * Math.cos(a)]); }
+    var pos = [], idx = [], BW = 0.1;
+    pts.forEach(function (q) {
+      pos.push(sx * (W / 2 - q[0]), y0 - BW / 2, q[1], sx * (W / 2 - q[0]), y0 + BW / 2, q[1]);
+    });
+    for (k = 0; k < pts.length - 1; k++) idx.push(2 * k, 2 * k + 1, 2 * k + 3, 2 * k, 2 * k + 3, 2 * k + 2);
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx); g.computeVertexNormals();
+    group.add(new THREE.Mesh(g, breakMat));
+  }
+  [-1, 1].forEach(function (sx) {
+    buildBreak(top, sx, BREAK_Y, LIP_WT);
+    buildBreak(bottom, sx, -BREAK_Y, LIP_W);
+  });
 
   // Torx T5 drive: a six-lobed star in a flush stainless steel head (M1.4 screw, 2.2 mm head),
   // threaded into steel inserts so repeated battery swaps do not wear the aluminium
@@ -1323,11 +1427,12 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   var display = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(-DW / 2, D0, DW / 2, D0 + DH, 0.16, 0.16), 12), displayMat);
   display.position.z = 0.004; top.add(display);
 
-  // earpiece: a slit in the far-end edge, just behind the glass, so the face is free for the screen.
+  // earpiece: a slit between the far edge of the glass and the lip, facing the ear (it was in the
+  // far-end edge, firing away from the ear).
   // Front camera on the centre line above the screen, as close to the end as the glass allows.
-  var ear = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(-0.5, -0.025, 0.5, 0.025, 0.024, 0.024), 6), holeMat);
-  ear.rotation.x = -Math.PI / 2; ear.position.set(0, L + 0.003, -0.17); top.add(ear);
-  var fcY = L - 0.36;
+  var ear = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(-0.5, -0.02, 0.5, 0.02, 0.019, 0.019), 6), holeMat);
+  ear.position.set(0, L - LIP_WT - 0.022, 0.007); top.add(ear);
+  var fcY = L - 0.385;
   var fcRing = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.135, 32), new THREE.MeshStandardMaterial({ color: srgb(0x1b1c1f), roughness: 0.4, metalness: 0.5 }));
   fcRing.position.set(0, fcY, 0.006); top.add(fcRing);
   var fcLens = new THREE.Mesh(new THREE.CircleGeometry(0.1, 32), lensCoreMat);
@@ -1340,9 +1445,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     var sn = new THREE.Mesh(sensorGeo, sensorMat); sn.position.set(x, fcY, 0.005); top.add(sn);
   });
 
-  // no antenna lines: the radios use gaps the phone already has. Antennas sit at the hinge end of
-  // each half, behind the joint with the spine, and the battery door's seam works as a slot antenna
-  // at the base end. So there are no visible bands on the aluminium.
+  // radios: see the glass band and the antenna breaks above. An earlier version had no breaks at all
+  // and relied on the hinge joints and the battery door seam.
 
   var meshes = [];
   root.traverse(function (o) { if (o.isMesh) { o.castShadow = true; meshes.push(o); } });
@@ -1354,6 +1458,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     keySideMat.color.copy(srgb(f.key));
     tiMat.color.copy(srgb(f.ti));
     wellMat.color.copy(srgb(f.shell)).multiplyScalar(0.72);
+    breakMat.color.copy(srgb(f.shell)).multiplyScalar(0.66);
     drawKeys();
     document.querySelectorAll('[data-finish]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.finish === name)); });
   }
@@ -1377,9 +1482,10 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     inside: new THREE.Vector3(0, 0.34, 0.94),
     outside: new THREE.Vector3(-0.15, 0.22, -0.96),
     edge: new THREE.Vector3(0.98, 0.14, 0.1),
-    left: new THREE.Vector3(-0.98, 0.14, 0.1)
+    left: new THREE.Vector3(-0.98, 0.14, 0.1),
+    lid: new THREE.Vector3(0.12, 0.2, 0.97)
   };
-  var BASE_DIST = 38;
+  var BASE_DIST = 42;
   function distScale() { var a = camera.aspect || 1; return a < 0.95 ? Math.min(1.9, 0.95 / a) : 1; }
 
   var tween = null;
@@ -1423,9 +1529,30 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   var missedBtn = document.getElementById('missed');
   missedBtn.addEventListener('click', function () {
     missed = !missed;
-    missedBtn.setAttribute('aria-pressed', String(missed));
-    if (missed) { setTarget(0); if (spin) setSpin(false); goView('outside'); }
+    if (missed) { incoming = false; viewfinder = false; }
+    syncCallButtons();
+    if (missed) { setTarget(0); if (spin) setSpin(false); goView('lid'); }
   });
+  var incomingBtn = document.getElementById('incoming');
+  incomingBtn.addEventListener('click', function () {
+    incoming = !incoming;
+    if (incoming) { missed = false; viewfinder = false; }
+    syncCallButtons();
+    if (incoming) { setTarget(0); if (spin) setSpin(false); goView('lid'); }
+  });
+  var viewfinderBtn = document.getElementById('viewfinder');
+  viewfinderBtn.addEventListener('click', function () {
+    viewfinder = !viewfinder;
+    if (viewfinder) { missed = false; incoming = false; }
+    syncCallButtons();
+    if (viewfinder) { setTarget(0); if (spin) setSpin(false); goView('lid'); }
+  });
+  function syncCallButtons() {
+    missedBtn.setAttribute('aria-pressed', String(missed));
+    incomingBtn.setAttribute('aria-pressed', String(incoming));
+    viewfinderBtn.setAttribute('aria-pressed', String(viewfinder));
+    drawCover();
+  }
   document.querySelectorAll('[data-screen]').forEach(function (b) {
     b.addEventListener('click', function () {
       screenName = b.dataset.screen;

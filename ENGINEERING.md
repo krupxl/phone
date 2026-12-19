@@ -14,13 +14,13 @@ Positions are given as millimetres **from the hinge** along the length of each h
 
 | | |
 |---|---|
-| Width | 65.5 mm |
-| Each half | 78.5 × 65.5 × 7.5 mm, exactly 6:5 |
-| Closed | 82 × 65.5 × 17 mm (two halves, 1.6 mm gap, spine 3.5 mm proud of the hinge end) |
-| Open flat | 157 × 65.5 mm, 12:5 |
+| Width | 72 mm |
+| Each half | 86.4 × 72 × 7.5 mm, exactly 6:5 |
+| Closed | 90 × 72 × 17 mm (two halves, 1.6 mm gap, spine 3.5 mm proud of the hinge end) |
+| Open flat | 173 × 72 mm, 12:5 |
 | Corners | 1.4 mm edge bevel all round; outer corners 6.2 mm radius at the far ends, 1.6 mm at the hinge end. Every corner radius (body, glass, display, door, keys, buttons, ports) is a **G2 continuous-curvature corner**, not a plain arc: a clothoid lead-in from each straight edge, curvature rising evenly from zero to 1/r, then the arc. 60% smoothing (27° of each 90° turn in the lead-ins), so a corner starts about 1.5 r from its vertex; the stated radius is the tightest point. Where a part is too small for full smoothing (pill-ended buttons and ports), smoothing reduces first |
 | Material | Bead-blasted 6000-series aluminium, anodised (clear, or dyed for colours) |
-| Weight | About 160 to 180 g *(est.)*, unconstrained by design |
+| Weight | About 195 to 215 g *(est.)*, unconstrained by design |
 
 **Split of contents (bottom-heavy by design):**
 
@@ -48,15 +48,15 @@ Why this split: the user-facing repair (battery) is two screws from the back, an
 | Feature | From the hinge | Notes |
 |---|---|---|
 | Lip | The unibody's outer wall, 0 to 2.8 mm in from every edge | Rises 0.65 mm above the keyboard deck with the body's 1.4 mm rounded edge on top, a flat top to about 2.5 mm in, then a 0.3 mm round down to the deck. Machined in the same unibody, no separate part. The screen half has a matching lip (see 4.1), so shut the halves meet at a 0.3 mm seam and look equally thick. Dips at the centre of the base end (thumb notch) |
-| Thumb notch | Base end, centred, 14 mm wide | Smooth scoop in the lip, down to 0.3 mm above the deck, matched by the same scoop in the screen half's lip: about a 1 mm opening when shut, so a thumb can lift the shut screen half; 0.25 mm or more clear of the USB-C opening below |
+| Thumb notch | Base end, centred, 14 mm wide | Smooth scoop in the keyboard lip, down to the deck; the screen half's lip stays whole there (the earpiece is in it): about a 1 mm opening when shut, so a thumb can lift the shut screen half; 0.25 mm or more clear of the USB-C opening below |
 | Soft bumpers | 4, on the lip's flat top 1.7 mm in from the edge, 17.1 mm either side of the centre line, at both ends; 0.6 mm across | 0.3 mm tall, bridging the seam to the screen half's lip; together the lips and bumpers hold the glass 0.7 mm above the keys |
-| Talk keys | 4.5 to 11.0 mm | 4 keys, 13.7 × 6.5 mm on a 14.4 mm pitch: plus (Call), dash (Message), hexagon (Contacts), star (Favourites) |
-| Make keys | 12.0 to 18.5 mm | 4 keys, 13.7 × 6.5 mm on a 14.4 mm pitch: lens (Camera), wave (voice note), lines (Note), diamond (assignable) |
-| Navigation row | 20.5 to 33.9 mm | Back and Menu: pill caps, 12 × 6.5 mm, 11.8 to 23.8 mm either side of the centre line, centred between the joystick ring and the keyboard edge, printed ◁ and □. Joystick: round, 12.4 mm, centre |
-| Frets | Between the five typing rows | 4 bars, 56.6 × 0.5 mm, 0.3 mm tall, aluminium in the body colour |
-| Joystick | Centred | Slide pad, 12.4 mm cap, in a recess ring 13.5 mm across; clicks |
-| Number row | 35.9 to 42.4 mm | 1 to 0 |
-| Key rows | 5 rows (numbers, Q–P, A–L, Z–M, bottom), 7.5 mm row pitch, keys 6.5 mm tall × 5.1 mm wide, 5.8 mm pitch across | Ends at 72.4 mm, 6 mm from the base edge. Everything within about 57 mm of the base for thumb reach |
+| Talk keys | 4.7 to 11.9 mm | 4 keys, 15.3 × 7.2 mm on a 16.0 mm pitch: plus (Call), dash (Message), hexagon (Contacts), star (Favourites) |
+| Make keys | 13.0 to 20.2 mm | 4 keys, 15.3 × 7.2 mm on a 16.0 mm pitch: lens (Camera), wave (voice note), lines (Note), diamond (assignable) |
+| Navigation row | 22.4 to 37.3 mm | Back and Menu: pill caps, 13.3 × 7.2 mm, 13.1 to 26.4 mm either side of the centre line, centred between the joystick ring and the keyboard edge, printed ◁ and □. Joystick: round, 13.8 mm, centre |
+| Frets | Between the five typing rows | 4 bars, 63.1 × 0.5 mm, 0.3 mm tall, aluminium in the body colour |
+| Joystick | Centred | Slide pad, 13.8 mm cap, in a recess ring 14.9 mm across; clicks |
+| Number row | 39.5 to 46.7 mm | 1 to 0 |
+| Key rows | 5 rows (numbers, Q–P, A–L, Z–M, bottom), 8.3 mm row pitch, keys 7.2 mm tall × 5.7 mm wide, 6.4 mm pitch across | Ends at 79.9 mm, 6.5 mm from the base edge. Everything within about 64 mm of the base (57 mm before the body grew 10% for the stock screen; the keyboard grew in proportion). Check thumb reach on the mock-up |
 | Keyboard microphone | 74.1 mm, centred | 0.9 mm hole |
 
 **Keycaps and legends:** double-shot PBT keycaps: the legend is a second moulded plastic running through the key, so it cannot wear off, and PBT does not polish shiny with use. At least 4.5:1 contrast against the key colour. The backlight shines through the legends; no hidden-until-lit icons are needed (in-app actions are labelled on screen).
@@ -70,9 +70,9 @@ Why this split: the user-facing repair (battery) is two screws from the back, an
 | Feature | Position | Notes |
 |---|---|---|
 | Door | 60.7 mm wide, 4.4 to 76.1 mm from the hinge; hooks under the frame at the hinge end | The whole back. Corners: 3.8 mm radius at the far end, 0.6 mm at the hinge end |
-| Seam | 0.14 mm hairline round the door | Doubles as a slot antenna (section 9) |
+| Seam | 0.14 mm hairline round the door | Meets the two frame breaks, so it helps isolate the far-end frame antenna (section 9) |
 | Screws | 2 × Torx T5, 27.5 mm either side of centre, 73.1 mm from the hinge (far end) | Flush heads, stainless steel; the hinge-end lip holds the other end |
-| Battery | 57.5 mm wide, 9.7 to 64.2 mm from the hinge (57.5 × 54.5 mm), about 4.0 mm thick | About 2,250 mAh *(est.)*, single cell, 3.85 V nominal |
+| Battery | 64 mm wide, 9.7 to 72.1 mm from the hinge (64 × 62.4 mm), about 4.0 mm thick | About 2,850 mAh *(est.)*, single cell, 3.85 V nominal |
 | Pull tab | Hinge end of the cell, centred, 10 mm wide | Lift-out; no adhesive |
 | Sub-board | 34 mm wide, 65.4 to 70.7 mm | USB-C, charger, speaker amp; see 3.4 |
 
@@ -130,31 +130,33 @@ There is no slack. The battery thickness is the first thing to give if any layer
 
 | Feature | Position | Notes |
 |---|---|---|
-| Cover glass | Whole face inside the screen half's lip: 65.5 × 78.5 mm less 2.1 mm all round, recessed 0.65 mm below the lip (same profile as the keyboard lip, 2.1 mm wide, clear of the front camera ring by 0.15 mm) | Aluminosilicate, about 0.55 mm *(est.)* |
-| Display active area | 59.5 × 67.5 mm, 5.5 to 73.0 mm from the hinge, 3.0 mm side borders | 3.5 in OLED, **no touch layer**; about 1080 × 1224 pixels (460 ppi), 60 Hz (no scrolling to smooth), about 1,500 nits outdoors for the camera viewfinder in sunlight |
-| Front camera | 74.9 mm from the hinge, centred | About 12 MP; ring 2.7 mm across |
+| Cover glass | Whole face inside the screen half's lip: 72 × 86.4 mm less 1.7 mm all round, recessed 0.65 mm below the lip (same profile as the keyboard lip, 1.7 mm wide). It reaches 1.6 mm beyond the pixels each side: the panel's own 0.9 mm edge plus a 0.7 mm seal | Aluminosilicate, about 0.55 mm *(est.)* |
+| Display active area | 65.4 × 75.1 mm, 5.6 to 80.8 mm from the hinge, 3.3 mm side borders | Stock 3.92 in OLED (module outline about 67.3 × 79.9 mm, 0.7 to 0.8 mm thick, MIPI 4-lane; get the supplier's drawing for the border at each end) with an **on-cell touch layer** (Google certification needs touchscreen input; off in our interface, on only inside curated third-party apps); 1080 × 1240 pixels (419 ppi), 60 Hz (no scrolling to smooth). Target about 1,500 nits outdoors for the camera viewfinder in sunlight: check the stock panel against it |
+| Front camera | 82.6 mm from the hinge, centred | About 12 MP; ring 2.7 mm across |
 | Proximity and light sensors | Beside the front camera, 4.2 mm either side of centre | Under the glass, IR-transparent ink windows |
 
 ### 4.2 Back and edges
 
 | Feature | Position | Notes |
 |---|---|---|
-| Rear camera | Centred at 66.5 mm from the hinge (12 mm from the far end) | 8 mm ring, flush with the back; 48 to 50 MP, about 1/2", 26 mm, OIS. **Sapphire lens cover** recessed 0.1 mm, because a flush lens rubs the table whenever the phone lies on its back |
+| Rear camera | Centred at 74.4 mm from the hinge (12 mm from the far end), under the glass band | 8 mm ring, flush with the back; 48 to 50 MP, about 1/2", 26 mm, OIS. **Sapphire lens cover** recessed 0.1 mm, because a flush lens rubs the table whenever the phone lies on its back |
 | Flash | 8.5 mm to one side of the camera | 3.6 mm window in a thin dark bezel: white LED plus a low-power full-colour (RGB) LED for the outside signals: missed call (green, breathing), a favourite calling (their colour, pulsing), charging (amber, then white when full) |
-| Rear microphone | 8.5 mm to the other side | Mirrors the flash |
-| Card tray | Left edge, 32.8 to 45.8 mm (13 mm long) | Directly over the connection switch when shut. Double-sided: nano SIM one side, microSD the other. Gasket |
-| Earpiece | Slit in the far-end edge, 10 × 0.5 mm, 1.7 mm behind the glass | Acoustic channel from an offset receiver |
-| Top microphone | Far-end edge, centred, below the earpiece slit | |
+| Rear microphone | 8.5 mm to the other side | Mirrors the flash; a small hole through the glass band |
+| Glass band | Back of the screen half, 44.9 to 84.0 mm from the hinge (39.1 mm), 67.2 mm wide | Flush black glass, the mirror of the battery door outline (same 2.4 mm inset, same corner radii). The radio window (section 9), and the cover for the camera, flash and cover screen. The flash needs a light barrier from the camera lens under the glass. The lid stays more than half metal |
+| Cover screen | Under the glass band, centred, 47.1 to 66.9 mm from the hinge | Stock 1.91 in OLED strip: 536 × 240, 44.2 × 19.8 mm of pixels, module about 51.3 × 22.4 × 0.75 mm, MIPI 1-lane, no touch layer. Shows the caller, missed calls and the rear camera's viewfinder; upright with the hinge held up, so the picture turns over in software when the phone is open. One seller lists the part as end of life: confirm supply or choose an equivalent strip. It replaced a one-line 0.91 in screen |
+| Card tray | Left edge, 36.7 to 49.7 mm (13 mm long) | Directly over the connection switch when shut. Double-sided: nano SIM one side, microSD the other. Gasket |
+| Earpiece | Slit between the far edge of the glass and the lip, 10 × 0.4 mm, centred, facing the ear | Acoustic channel from an offset receiver, passing beside the front camera module. Moved from the far-end edge, where it fired away from the ear |
+| Top microphone | Far-end edge, centred | |
 
 ### 4.3 Internal layout *(est.)*
 
 | Zone | From the hinge | Contents |
 |---|---|---|
 | Hinge zone | 0 to about 9 mm | Hinge module mounting, flex entry, graphite strap entry |
-| Main board | About 9 to 52 mm | Stacked (sandwich) board: chip, memory, storage, modem and RF front end, power management, Wi-Fi/Bluetooth, NFC controller, audio, eSIM. L-shaped to leave room for the card reader |
-| Card reader | Left edge, about 32 to 47 mm, 15 mm deep | Edge connector on the main board |
-| Haptic actuator | About 52 to 60 mm, centred | Large X-axis linear resonant actuator, about 34 × 8 × 3.5 mm *(est.)* |
-| Cameras and receiver | About 62 to 78 mm | Rear camera module, front camera, sensors, earpiece receiver (offset from centre, channelled to the slit) |
+| Main board | About 9 to 60 mm (8 mm longer since the body grew; the layout is to be redone with the internal architecture) | Stacked (sandwich) board: chip, memory, storage, modem and RF front end, power management, Wi-Fi/Bluetooth, NFC controller, audio, eSIM. L-shaped to leave room for the card reader |
+| Card reader | Left edge, about 36 to 51 mm, 15 mm deep | Edge connector on the main board |
+| Haptic actuator | About 60 to 68 mm, centred | Large X-axis linear resonant actuator, about 34 × 8 × 3.5 mm *(est.)* |
+| Cameras and receiver | About 70 to 86 mm | Rear camera module, front camera, sensors, earpiece receiver (offset from centre, channelled to the slit) |
 
 **Main board and the display:** the display flex folds back to the board at the far end of the panel, so nothing crosses the hinge for the display.
 
@@ -165,7 +167,7 @@ Through the main board area:
 | Layer | Thickness |
 |---|---|
 | Cover glass | 0.55 mm |
-| OLED panel (no touch) | 0.35 mm |
+| OLED panel (on-cell touch) | 0.35 mm |
 | Copper plate and graphite sheet behind the display | 0.15 mm |
 | Midframe rib (unibody) | 0.6 mm |
 | Main board, stacked, with shields | 2.6 mm |
@@ -174,7 +176,9 @@ Through the main board area:
 | Clearance for component height | 2.35 mm |
 | **Total** | **7.5 mm** |
 
-**Camera clash, resolved:** the rear camera module (about 9.5 mm square, about 6 mm tall from the back) and the front camera module (about 5.5 mm square, about 3.5 mm tall from the glass) overlapped by about 1 mm at the far end. Krupal chose to move the rear camera 2 mm towards the hinge: its module now spans about 61.8 to 71.3 mm from the hinge, and the front module 72.2 to 77.7 mm, 0.9 mm clear.
+**Under the cover screen (open):** the stock main panel is about 0.75 mm, not the 0.35 mm above, and the cover screen with its glass and adhesive takes about 0.85 mm more than the plain back wall did. Together they cut the 2.35 mm component clearance to about 1.1 mm across 47 to 67 mm from the hinge, where the haptic actuator (3.5 mm) and the end of the main board sit. Settle it with the internal architecture: move the actuator, thin the board there, or make the screen half a little thicker.
+
+**Camera clash, resolved:** the rear camera module (about 9.5 mm square, about 6 mm tall from the back) and the front camera module (about 5.5 mm square, about 3.5 mm tall from the glass) overlapped by about 1 mm at the far end. Krupal chose to move the rear camera 2 mm towards the hinge: its module now spans about 69.7 to 79.2 mm from the hinge, and the front module 79.9 to 85.4 mm, 0.7 mm clear. **Open:** the front module's outer edge is only 1.0 mm from the far end, inside the 1.7 mm wall, so it needs a smaller module or a pocket in the wall; settle it with the internal architecture.
 
 ---
 
@@ -185,7 +189,7 @@ Through the main board area:
 | Type | Hidden, multi-link hinge module, one per phone, screwed into both halves |
 | Range | 0° to 180°, holds any angle by friction; firm detents at 0° (shut) and 180° (flat) |
 | Gap when shut | 1.6 mm between the halves |
-| Spine | Solid aluminium cover in the body colour, 63.5 mm long with rounded ends; D-shaped section (flattened elliptical outside, flat inside); turns at half the hinge angle through a gear train. Shut: 3.5 mm proud of the hinge end, flush into both backs, 1 mm seam beside the hinge ends. Open flat: tucked 0.1 mm below the inner faces |
+| Spine | Solid aluminium cover in the body colour, 70 mm long with rounded ends; D-shaped section (flattened elliptical outside, flat inside); turns at half the hinge angle through a gear train. Shut: 3.5 mm proud of the hinge end, flush into both backs, 1 mm seam beside the hinge ends. Open flat: tucked 0.1 mm below the inner faces |
 | Cycle life | 200,000 open and close cycles *(target)* |
 | Holding torque | Enough to hold the screen half at any angle with the phone in one hand; open with one thumb *(to set with mock-ups)* |
 | Lid sensing | Hall sensor in the screen half and magnet in the keyboard half detect open/shut (answer and end calls). A second Hall sensor or an angle sensor reads the hinge angle |
@@ -233,7 +237,7 @@ All counts and sizes are *(est.)* except the battery door. Internal screws use T
 
 ```
 USB-C (keyboard half)
-  └─ charger + fuel gauge (sub-board) ── battery (1 cell, 3.85 V nominal, ~2,250 mAh)
+  └─ charger + fuel gauge (sub-board) ── battery (1 cell, 3.85 V nominal, ~2,850 mAh)
                                    │
                                    └─ VSYS (3.4 to 4.4 V) ──► through the hinge flex ──► screen half
                                                                         │
@@ -303,17 +307,17 @@ Restated from the README with placement:
 
 ## 9. Antennas
 
-No visible antenna lines. The radios use gaps that are already there:
+The shell is aluminium, which blocks radio, so the antennas need openings. The first plan hid them all (hinge joints and the battery door seam, no visible lines); it was dropped in December 2026 as too risky to build on. Now there are two visible features, placed symmetrically: a glass band on the back of the screen half (section 4.1) and four breaks in the frame. **This is a starting layout for an antenna engineer, not a verified design.**
 
 | Antenna | Where | Why |
 |---|---|---|
-| Main cellular (transmit) | Battery door seam, at the base end | The far end of the phone from the head on a call, best for SAR |
-| Cellular diversity | Hinge end of the screen half, behind the spine joint | Opposite end from the main |
-| Wi-Fi and Bluetooth | Hinge end of the keyboard half, behind the spine joint | Away from the hand on the base |
-| GNSS (dual-band) | Hinge end of the screen half, sharing with diversity | Faces up when the phone is open in the hand |
-| NFC | Coil round the battery door seam slot | **Risk:** NFC through a metal body needs a slot; the door seam is the only one. Test early |
+| Main cellular (transmit) | Far-end frame segment of the keyboard half, between its two breaks | The far end of the phone from the head on a call, best for SAR |
+| Cellular diversity | Far-end frame segment of the screen half, between its two breaks, backed by the glass band | Opposite end from the main when the phone is open |
+| Wi-Fi and Bluetooth | Behind the glass band, in the margin beside the cover screen | A clear window, away from the hand on the base |
+| GNSS (dual-band) | Behind the glass band, in the margin beside the cover screen | High on the phone when it is open in the hand |
+| NFC | Coil behind the glass band, round the camera | A clear window instead of a slot in metal. Tap with the lid of the shut phone, or the back of the open screen half |
 
-The door must be electrically isolated from the frame where the seam acts as an antenna: the gasket insulates, the hinge-end lip needs an insulating liner, and the two screws need **insulating bushes** (or the inserts are isolated). The modem is in the screen half; feeds to the keyboard-half antennas cross the hinge as micro-coax.
+**Breaks:** 1 mm wide, 29 mm from the far end of each half, on both side edges, filled with plastic in the body colour. Each runs from the back, round the edge and over the lip. They sit clear of the side controls (zoom slider, switches, card tray). On the screen half they run into the side of the glass band. The cover screen is itself a sheet of metal layers that blocks radio, so only the glass margins round it (about 11 mm each side, and the strip by the camera) are window. On the keyboard half they meet the battery door seam, so the door must be electrically isolated from the frame there: the gasket insulates, the hinge-end lip needs an insulating liner, and the two screws need **insulating bushes** (or the inserts are isolated). Shut, both antenna ends sit together at the end away from the hinge. The modem is in the screen half; the feed to the keyboard-half antenna crosses the hinge as micro-coax. The hinge joints remain available for a further antenna if testing asks for one.
 
 ---
 
@@ -391,10 +395,10 @@ Target: IP68 at the same depth and time as current flagship phones.
 1. **Door gasket pressure** with the hinge lip and two screws (section 6). Prototype early.
 2. **USB 3 through the hinge** (section 7.2). Fallback is USB 2.
 3. **Camera spacing** at the far end of the screen half: resolved on paper (section 4.4) with 0.9 mm clearance; confirm in CAD.
-4. **Hidden antennas** in a metal body, especially NFC and reception when shut in a pocket (section 9).
+4. **Antennas** in a metal body: the glass band and frame breaks are unverified, the cover screen takes most of the window, and both antenna ends sit together when the phone is shut in a pocket (section 9). The cover screen also leaves only about 1.1 mm of component clearance under it (section 4.4).
 5. **Keyboard half stack-up** has no slack (section 3.5); the battery absorbs any growth.
 6. **Sub-board space** for the charger and gauge (section 3.4); may cost battery length.
-7. **Custom 3.5 in display** (no touch): supplier, minimum order and cost.
+7. **Stock 3.92 in display**: confirm the drawing (border at each end, connector tail), brightness, how long it will stay in production, and a second source.
 8. **Key travel** within 0.86 mm above the deck and a 0.7 mm screen clearance (section 3.1).
 9. **Heat** in a phone with two thirds of a slab phone's surface (section 8).
 
@@ -403,5 +407,5 @@ Target: IP68 at the same depth and time as current flagship phones.
 ## 14. Not yet decided
 
 - The chip (waits on software), which sets the main board, power management and parts of the hinge flex.
-- Width: 65.5 mm chosen on paper, still to be confirmed by hand with a keyboard mock-up before tooling.
+- Width: 72 mm, set by the stock screen, still to be confirmed by hand with a keyboard mock-up before tooling.
 - Speaker amplifier placement (sub-board or main board).
