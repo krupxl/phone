@@ -47,9 +47,9 @@ Why this split: the user-facing repair (battery) is two screws from the back, an
 
 | Feature | From the hinge | Notes |
 |---|---|---|
-| Raised frame | 0 to 2.8 mm and 75.7 to 78.5 mm; 1.4 mm wide all round | 1.3 mm tall; carries the shut glass by its outer margin. Interrupted for 14 mm at the centre of the base end (thumb notch) |
-| Thumb notch | Base end, centred, 14 mm wide | Scoop in the unibody's inner edge, about 1.2 mm deep, so a thumb can lift the shut screen half; 0.25 mm or more clear of the USB-C opening below |
-| Soft bumpers | 4, on the frame, 17.1 mm either side of the centre line, at both ends | 0.3 mm tall; with the frame they hold the glass 0.7 mm above the keys |
+| Lip | The unibody's outer wall, 0 to 2.8 mm in from every edge | Rises 0.65 mm above the keyboard deck with the body's 1.4 mm rounded edge on top, a flat top to about 2.5 mm in, then a 0.3 mm round down to the deck. Machined in the same unibody, no separate part. The screen half has a matching lip (see 4.1), so shut the halves meet at a 0.3 mm seam and look equally thick. Dips at the centre of the base end (thumb notch) |
+| Thumb notch | Base end, centred, 14 mm wide | Smooth scoop in the lip, down to 0.3 mm above the deck, matched by the same scoop in the screen half's lip: about a 1 mm opening when shut, so a thumb can lift the shut screen half; 0.25 mm or more clear of the USB-C opening below |
+| Soft bumpers | 4, on the lip's flat top 1.7 mm in from the edge, 17.1 mm either side of the centre line, at both ends; 0.6 mm across | 0.3 mm tall, bridging the seam to the screen half's lip; together the lips and bumpers hold the glass 0.7 mm above the keys |
 | Talk keys | 4.5 to 11.0 mm | 4 keys, 13.7 × 6.5 mm on a 14.4 mm pitch: plus (Call), dash (Message), hexagon (Contacts), star (Favourites) |
 | Make keys | 12.0 to 18.5 mm | 4 keys, 13.7 × 6.5 mm on a 14.4 mm pitch: lens (Camera), wave (voice note), lines (Note), diamond (assignable) |
 | Navigation row | 20.5 to 33.9 mm | Back and Menu: pill caps, 12 × 6.5 mm, 11.8 to 23.8 mm either side of the centre line, centred between the joystick ring and the keyboard edge, printed ◁ and □. Joystick: round, 12.4 mm, centre |
@@ -130,7 +130,7 @@ There is no slack. The battery thickness is the first thing to give if any layer
 
 | Feature | Position | Notes |
 |---|---|---|
-| Cover glass | Whole face, 65.5 × 78.5 mm less the 1.4 mm bevel | Aluminosilicate, about 0.55 mm *(est.)* |
+| Cover glass | Whole face inside the screen half's lip: 65.5 × 78.5 mm less 2.1 mm all round, recessed 0.65 mm below the lip (same profile as the keyboard lip, 2.1 mm wide, clear of the front camera ring by 0.15 mm) | Aluminosilicate, about 0.55 mm *(est.)* |
 | Display active area | 59.5 × 67.5 mm, 5.5 to 73.0 mm from the hinge, 3.0 mm side borders | 3.5 in OLED, **no touch layer**; about 1080 × 1224 pixels (460 ppi), 60 Hz (no scrolling to smooth), about 1,500 nits outdoors for the camera viewfinder in sunlight |
 | Front camera | 74.9 mm from the hinge, centred | About 12 MP; ring 2.7 mm across |
 | Proximity and light sensors | Beside the front camera, 4.2 mm either side of centre | Under the glass, IR-transparent ink windows |

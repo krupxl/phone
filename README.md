@@ -76,9 +76,9 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 
 ### Inside, top half
 
-- One sheet of glass over the whole inner face.
+- One sheet of glass over the whole inner face, recessed 0.65 mm inside the screen half's own edge (a 2.1 mm wide lip), so it never touches the table when the open phone lies face down.
 - 3.5 in OLED display, 59.5 × 67.5 mm, **no touch layer**, stretched as far as it goes without a camera hole:
-  - **Sides 3 mm:** the strip where the shut glass rests on the keyboard's raised frame and bumpers.
+  - **Sides 3 mm:** the strip covered by the screen half's lip, with a little glass showing between it and the screen.
   - **Ends 5.5 mm, equal top and bottom** (symmetry): set by the front camera at the far end.
 - Front camera for video calls on the centre line above the screen, with the proximity and light sensors either side. No punch-hole: the screen stays whole.
 - The earpiece is a slit in the far-end edge, just behind the glass, so the face is free for the screen.
@@ -105,8 +105,8 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 
   They cost no battery (they use the keyboard layer). Being the furthest keys from the base, they suit occasional, deliberate presses, never typing. A front speaker was considered for this space but would cost about 400 mAh of battery. Every shape means one thing: triangle and square belong to Back and Menu only.
 - **Sculpted keys and frets** (from the research below): on the typing rows each key tilts slightly towards the centre of the keyboard, raised at its outer edge, so each thumb meets its keys squarely and can find them by feel. Thin frets in the body colour run between the rows, 0.3 mm tall: they separate the rows so a thumb does not catch two at once, and give a line to feel for without looking. This is long-standing keyboard-phone practice rather than a measured result.
-- A 1.3 mm raised frame with four soft bumpers holds the glass by its edges when closed, so the screen sits 0.7 mm clear of the keys.
-- **Thumb notch:** at the centre of the base end, the frame is interrupted for 14 mm and the edge has a shallow scoop (about 1.2 mm deep), so a thumb can lift the shut screen half. It sits on the centre line, above the USB-C port.
+- **The body's edge is the lip, on both halves:** each half's outer wall rises 0.65 mm above its inner face, with the same rounded edge as the rest of the body, so the keyboard sits recessed in the keyboard half and the glass in the screen half. The lips are the same height, so shut the two halves look equally thick (symmetry), and they meet at one even 0.3 mm seam all round, with four soft bumpers between them. The screen sits 0.7 mm clear of the keys. The keyboard lip is 2.8 mm wide (keys keep 1.5 mm clear of it); the screen lip is 2.1 mm, to stay clear of the front camera. Tried and dropped: a separate raised frame set just inside the keyboard half's edge (it looked added on), and a single 1.3 mm lip on the keyboard half alone (it made that half look thicker than the screen half).
+- **Thumb notch:** at the centre of the base end, both lips dip in a matching smooth 14 mm scoop, leaving about a 1 mm opening when shut, so a thumb can lift the screen half. It sits on the centre line, above the USB-C port.
 - **Keycaps:** double-shot PBT. The legend is moulded through the key in a second plastic, so it can never wear off, and PBT does not go shiny with use: the keyboard ages as well as the body. The backlight shines through the legends.
 - **Legibility:** every legend has at least 4.5:1 contrast against its key, so it reads in daylight. The tinted legends first matched the reference photos at only 2.0 to 2.4:1 and were darkened, keeping their tint; the keyboard backlight covers the dark.
 

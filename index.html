@@ -500,11 +500,11 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   var glassMat = new THREE.MeshPhysicalMaterial({ color: srgb(0x060607), roughness: 0.05, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03 });
   var holeMat = new THREE.MeshStandardMaterial({ color: srgb(0x0b0b0c), roughness: 0.95 });
   var portInnerMat = new THREE.MeshStandardMaterial({ color: srgb(0x3a3b3e), roughness: 0.5, metalness: 0.4 });
-  // recesses (joystick ring, thumb scoop): a darker shade of the body, set per colour in applyFinish
+  // recesses (joystick ring): a darker shade of the body, set per colour in applyFinish
   var wellMat = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.6 });
 
   // ---------- keyboard layout ----------
-  // key pitch: ten keys across, the outer keys 1.5 mm inside the raised frame
+  // key pitch: ten keys across, the outer keys 1.5 mm inside the lip
   var GAP = 0.07, U = (W / 2 - BS - 0.14 - 0.15 + GAP / 2) / 5, KEYS = [];
   // vertical layout, built up from the base end so the keys sit in the thumb zone: the keyboard
   // microphone, then five rows of near-square keys (6.5 mm tall on a 7.5 mm pitch: bottom row, QWERTY
@@ -512,7 +512,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // row of four talk keys nearest the hinge.
   // the joystick is the focal control: 12.4 mm cap in a recess ring 13.5 mm across
   var KEY_H = 0.65, ROW_P = 0.75, STICK_R = 0.62, WELL_R = STICK_R + 0.053, NAV_GAP = 0.2;
-  var DECK0 = BS + 0.14, DECK1 = L - BS - 0.14;          // inside edges of the raised frame
+  var DECK0 = BS + 0.14, DECK1 = L - BS - 0.14;          // inside edges of the lip
   var KEYS_END = DECK1 - 0.33;                          // bottom edge of the bottom row
   var ROW0 = KEYS_END - 4 * ROW_P - KEY_H / 2;           // number row centre
   var NAV_D = ROW0 - KEY_H / 2 - NAV_GAP - WELL_R;       // navigation row centre
@@ -976,41 +976,107 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
 
   bottom.add(new THREE.Mesh(slabGeom(true), shellMat));
 
-  // closed clearance: the hinge leaves a 1.6 mm gap between the halves. A 1.3 mm frame round the
-  // keyboard deck plus four 0.3 mm soft bumpers carry the glass, touching only its outer margin,
-  // so the screen sits 0.7 mm clear of the key tops (keys stand 0.86 mm proud of the deck).
-  var RIM_H = 0.13, RIM_B = 0.02, RIM_W = 0.14;
-  // thumb notch: the frame is interrupted for 14 mm at the centre of the base end, and the edge of
-  // the keyboard half has a shallow scoop there, so a thumb can lift the shut screen half. On the
-  // centre line, clear of the USB-C port below it.
-  var NOTCH_HW = 0.7;
-  var rimO = rrShape(-W / 2 + BS + RIM_B, -L + BS + RIM_B, W / 2 - BS - RIM_B, -BS - RIM_B, 0.62 - BS - RIM_B, 0.02).getPoints(24);
-  var rimI = rrShape(-W / 2 + BS + RIM_W, -L + BS + RIM_W, W / 2 - BS - RIM_W, -BS - RIM_W, 0.62 - BS - RIM_W, 0.02).getPoints(24);
-  var yO = rimO[0].y, yI = rimI[0].y;
-  var rimOuter = new THREE.Shape();
-  rimOuter.moveTo(NOTCH_HW, yO);
-  for (var ri = 1; ri < rimO.length - 1; ri++) rimOuter.lineTo(rimO[ri].x, rimO[ri].y);
-  rimOuter.lineTo(-NOTCH_HW, yO); rimOuter.lineTo(-NOTCH_HW, yI);
-  for (ri = rimI.length - 2; ri >= 1; ri--) rimOuter.lineTo(rimI[ri].x, rimI[ri].y);
-  rimOuter.lineTo(NOTCH_HW, yI); rimOuter.lineTo(NOTCH_HW, yO);
-  var rimGeo = new THREE.ExtrudeGeometry(rimOuter, {
-    depth: RIM_H - 2 * RIM_B, bevelEnabled: true, bevelThickness: RIM_B, bevelSize: RIM_B, bevelSegments: 3, curveSegments: 24
-  });
-  rimGeo.translate(0, 0, RIM_B);
-  bottom.add(new THREE.Mesh(rimGeo, shellMat));
-  // the scoop, shown as a shallow shaded recess just below the top edge of the base end
-  var scoop = new THREE.Shape(), sn = 32;
-  scoop.moveTo(-NOTCH_HW, -BS);
-  for (var sk = 0; sk <= sn; sk++) { var sa = Math.PI * sk / sn; scoop.lineTo(-NOTCH_HW * Math.cos(sa), -BS - 0.05 * Math.sin(sa)); }
-  scoop.lineTo(NOTCH_HW, -BS); scoop.lineTo(-NOTCH_HW, -BS);
-  var scoopMesh = new THREE.Mesh(new THREE.ShapeGeometry(scoop), wellMat);
-  scoopMesh.rotation.x = Math.PI / 2; scoopMesh.position.set(0, -L - 0.003, 0); bottom.add(scoopMesh);
+  // closed clearance: the hinge leaves a 1.6 mm gap between the halves. Each half's own outer wall
+  // rises 0.65 mm above its inner face as a lip, with the same rounded edge as the rest of the body:
+  // the keyboard deck sits recessed in the keyboard half and the glass in the screen half, rather than
+  // a separate frame sitting on the deck. The two lips are the same height, so shut the halves look
+  // equally thick (symmetry), and they meet at one even 0.3 mm seam all round, with four soft bumpers
+  // between them. The screen sits 0.7 mm clear of the key tops (keys stand 0.86 mm proud of the deck).
+  // The keyboard lip is 2.8 mm wide (keys keep 1.5 mm clear of it); the screen lip is 2.1 mm, clear of
+  // the front camera.
+  var RIM_H = 0.065, LIP_W = 0.28, LIP_WT = 0.21, LIP_RI = 0.03;
+  // thumb notch: at the centre of the far end both lips dip in a smooth scoop, 14 mm across, to
+  // 0.3 mm above their faces, so shut there is a 1 mm opening for a thumb to lift the screen half.
+  // On the centre line, clear of the USB-C port below it.
+  var NOTCH_HW = 0.7, NOTCH_H = 0.03;
+  function buildLip(group, shapeAt, lipW, farY) {
+    // the slab's outline (inset by its bevel) as tessellated by slabGeom
+    var S = shapeAt(BS).extractPoints(24).shape;
+    var dup = S.length > 1 && S[0].distanceTo(S[S.length - 1]) < 1e-9;
+    if (dup) S.pop();
+    var n = S.length;
+    // rings at depth d in from the outer wall, all with the same points so they can be stitched.
+    // Up to BS they are offsets of the slab outline, so the lip's outer wall carries on exactly from
+    // the slab's; beyond BS each point is the nearest point on a rounded rectangle inset by d.
+    var steps = S.map(function (p, i) {
+      return Math.max(1, Math.ceil(p.distanceTo(S[(i + 1) % n]) / 0.04));
+    });
+    var base = [];
+    S.forEach(function (p, i) {
+      var q = S[(i + 1) % n];
+      for (var k = 0; k < steps[i]; k++) base.push(new THREE.Vector2(p.x + (q.x - p.x) * k / steps[i], p.y + (q.y - p.y) * k / steps[i]));
+    });
+    var m = base.length;
+    var normals = base.map(function (p, i) {
+      var a = base[(i + m - 1) % m], b = base[(i + 1) % m];
+      var tx = b.x - a.x, ty = b.y - a.y, tl = Math.hypot(tx, ty);
+      return new THREE.Vector2(ty / tl, -tx / tl);   // outward: the outline runs anticlockwise
+    });
+    function nearestOn(poly, p) {
+      var best = null, bd = Infinity;
+      for (var i = 0; i < poly.length; i++) {
+        var a = poly[i], b = poly[(i + 1) % poly.length];
+        var ex = b.x - a.x, ey = b.y - a.y, l2 = ex * ex + ey * ey;
+        var t = l2 > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * ex + (p.y - a.y) * ey) / l2)) : 0;
+        var x = a.x + ex * t, y = a.y + ey * t, dd = (x - p.x) * (x - p.x) + (y - p.y) * (y - p.y);
+        if (dd < bd) { bd = dd; best = new THREE.Vector2(x, y); }
+      }
+      return best;
+    }
+    function ring(d) {
+      if (d <= BS + 1e-9) return base.map(function (p, i) { return p.clone().addScaledVector(normals[i], BS - d); });
+      var poly = shapeAt(d).extractPoints(24).shape;
+      return base.map(function (p) { return nearestOn(poly, p); });
+    }
+    // cross-section, from the outer wall up over the rounded top and down the inner wall to the face
+    var prof = [{ d: 0, z: function () { return -BS; } }], SEG = 8;
+    for (var k = 0; k <= SEG; k++) (function (a) {
+      prof.push({ d: BS - BS * Math.cos(a), z: function (h) { return h - BS + BS * Math.sin(a); } });
+    })(k / SEG * Math.PI / 2);
+    for (k = 0; k <= SEG; k++) (function (a) {
+      prof.push({ d: lipW - LIP_RI + LIP_RI * Math.sin(a), z: function (h) { return h - LIP_RI + LIP_RI * Math.cos(a); } });
+    })(k / SEG * Math.PI / 2);
+    prof.push({ d: lipW, z: function () { return 0; } });
+    var rings = prof.map(function (p) { return ring(p.d); });
+    // lip height along the path: full height, dipping smoothly at the thumb notch
+    var hs = rings[0].map(function (p) {
+      if (Math.abs(p.y - farY) > 0.3) return RIM_H;
+      var u = Math.abs(p.x) / NOTCH_HW;
+      if (u >= 1) return RIM_H;
+      return NOTCH_H + (RIM_H - NOTCH_H) * (0.5 - 0.5 * Math.cos(Math.PI * u));
+    });
+    var pos = [], idx = [], np = prof.length;
+    for (var i = 0; i < m; i++) for (var j = 0; j < np; j++) {
+      var q = rings[j][i];
+      pos.push(q.x, q.y, prof[j].z(hs[i]));
+    }
+    for (i = 0; i < m; i++) {
+      var i2 = (i + 1) % m;
+      for (j = 0; j < np - 1; j++) {
+        var a = i * np + j, b = i2 * np + j, c = i2 * np + j + 1, d = i * np + j + 1;
+        idx.push(a, b, c, a, c, d);
+      }
+    }
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    group.add(new THREE.Mesh(g, shellMat));
+  }
+  // keyboard half: hinge end at y = 0, far end at y = -L; screen half: hinge end at y = 0, far end at y = L
+  buildLip(bottom, function (d) {
+    return rrShape(-W / 2 + d, -L + d, W / 2 - d, -d, 0.62 - d, Math.max(0.16 - d, 0.001));
+  }, LIP_W, -L);
+  buildLip(top, function (d) {
+    return rrShape(-W / 2 + d, d, W / 2 - d, L - d, Math.max(0.16 - d, 0.001), 0.62 - d);
+  }, LIP_WT, L);
+  // soft bumpers on the keyboard lip, under the screen lip's flat top, bridging the 0.3 mm seam
   var bumperMat = new THREE.MeshStandardMaterial({ color: srgb(0x141415), roughness: 0.95 });
-  var bumperGeo = new THREE.CylinderGeometry(0.05, 0.05, 2 * ZP - RIM_H, 20); bumperGeo.rotateX(Math.PI / 2);
-  var rimMid = BS + (RIM_W + RIM_B) / 2;
+  var bumperGeo = new THREE.CylinderGeometry(0.03, 0.03, 2 * ZP - 2 * RIM_H, 20); bumperGeo.rotateX(Math.PI / 2);
+  var rimMid = 0.17;
   [[-1.6 * KY, -rimMid], [1.6 * KY, -rimMid], [-1.6 * KY, -(L - rimMid)], [1.6 * KY, -(L - rimMid)]].forEach(function (p) {
     var b = new THREE.Mesh(bumperGeo, bumperMat);
-    b.position.set(p[0], p[1], RIM_H + (2 * ZP - RIM_H) / 2);
+    b.position.set(p[0], p[1], RIM_H + (2 * ZP - 2 * RIM_H) / 2);
     bottom.add(b);
   });
   top.add(new THREE.Mesh(slabGeom(false), shellMat));
@@ -1248,8 +1314,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   var tongue = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(-0.3, -0.035, 0.3, 0.035, 0.03, 0.03), 6), portInnerMat);
   tongue.rotation.x = Math.PI / 2; tongue.position.set(0, -L - 0.005, -T / 2); bottom.add(tongue);
 
-  // the whole inner face is one sheet of glass, following the shell's own outline
-  var glass = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(-W / 2 + BS, BS, W / 2 - BS, L - BS, 0.02, 0.62 - BS), 24), glassMat);
+  // the whole inner face is one sheet of glass, recessed inside the screen half's lip
+  var glass = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(-W / 2 + LIP_WT, LIP_WT, W / 2 - LIP_WT, L - LIP_WT, Math.max(0.16 - LIP_WT, 0.001), 0.62 - LIP_WT), 24), glassMat);
   glass.position.z = 0.002; top.add(glass);
 
   var displayMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: screenTex, roughness: 0.06, metalness: 0 });
