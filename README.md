@@ -19,10 +19,10 @@ A concept phone for **communication and creation, not consumption**: a clamshell
 
 | | |
 |---|---|
-| Closed | 90 × 72 × 17 mm, flush camera |
-| Open flat | 173 × 72 mm |
+| Closed | 91 × 73 × 17 mm, flush camera |
+| Open flat | 175 × 73 mm |
 | Proportion | Each half 6:5 (length : width); open 12:5 |
-| Each half | 86.4 × 72 × 7.5 mm |
+| Each half | 87.6 × 73 × 7.5 mm |
 | Weight | About 195 to 215 g (estimate) |
 
 ### Core parts
@@ -45,7 +45,7 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 | Speakers | Earpiece and base speaker, everyday quality | Stock micro-speaker modules |
 | Radios | 5G, Wi-Fi 6E or 7, Bluetooth, NFC, dual-band GPS | Mostly in the chip, plus an eSIM chip |
 | USB-C | USB 3 (10 Gb/s) | Needs a chip with USB 3 |
-| Battery | 64 × 62.4 × 4 mm, about 2,850 mAh | Custom lithium-ion pouch cell from a cell maker |
+| Battery | 65 × 63.6 × 4 mm, about 2,950 mAh | Custom lithium-ion pouch cell from a cell maker |
 | Cover screen | 1.91 in OLED strip, 44 × 20 mm, 536 × 240, no touch | A stock part. One seller lists it as end of life, so check supply or pick an equivalent strip |
 
 ### Body
@@ -78,8 +78,8 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 
 - One sheet of glass over the whole inner face, recessed 0.65 mm inside the screen half's own edge (a 1.7 mm wide lip), so it never touches the table when the open phone lies face down.
 - 3.92 in OLED display, 65.4 × 75.1 mm, 1080 × 1240, a stock part with its **touch layer off in our interface**, and no camera hole:
-  - **Sides 3.3 mm:** the 1.7 mm lip, then 1.6 mm of glass border that covers the panel's own edge and the glass seal.
-  - **Ends 5.6 mm, equal top and bottom** (symmetry): the front camera sits in the far-end border. Still to check against the supplier's drawing: the panel's connector tail needs room at one end.
+  - **Sides 3.8 mm:** the 1.7 mm lip, then 2.1 mm of glass border that covers the panel's own edge and the glass seal.
+  - **Ends 6.2 mm, equal top and bottom** (symmetry): the panel's connector tail hides in the hinge-end border and the front camera sits in the far-end border. This is what set the body's length (see Internal architecture). Still to check against the supplier's drawing: the tail is assumed to be 3.8 mm.
 - Front camera for video calls on the centre line above the screen, with the proximity and light sensors either side. No punch-hole: the screen stays whole.
 - The earpiece is a 10 mm slit between the far edge of the glass and the lip, on the centre line above the front camera, so it faces the ear. An earlier slit in the far-end edge fired upwards, away from the ear.
 - Proximity and ambient light sensors under the glass, either side of the front camera. The proximity sensor makes the keys ignore your cheek on a call.
@@ -88,7 +88,7 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 
 - Navigation row: the clickable low-profile joystick (a slide pad, so it clears the screen when shut) is the focal control, 13.8 mm across, between two small pill keys (13.3 × 7.2 mm, as tall as a letter key), each centred between the joystick ring and the keyboard edge. Back has a printed **◁** and Menu a printed **□**, so the row reads triangle, circle, square, mirrored about the centre line. Keys physically shaped as a triangle and a square were tried and rejected. The shapes are the legends. It sits just above the number row.
 - 44 keys: a full **number row** (1 to 0) above a QWERTY. Letters and digits are printed. The bottom-left key switches to symbols.
-- **Near-square keys in the thumb zone.** Keys are 5.7 mm wide on a 6.4 mm pitch and 7.2 mm tall on an 8.3 mm row pitch, at least 1.5 mm clear of the frame. Earlier keys were 9.2 mm tall on 11.1 mm rows, which spread the keyboard over 68 mm and put Back, joystick and Menu 62 to 74 mm from the base, beyond a comfortable thumb reach. The fix was near-square keys, built up from the base. When the body grew for the stock screen, the keyboard grew 11% with it, keeping its proportions: the whole block (navigation row, five rows) is now 57 mm long, the bottom row 6.5 mm from the base edge and the navigation row 49 to 64 mm (it was 45 to 57 mm). The joystick is 5.5 mm further from the base than before, so thumb reach is the first thing to check on the mock-up.
+- **Near-square keys in the thumb zone.** Keys are 5.8 mm wide on a 6.5 mm pitch and 7.2 mm tall on an 8.3 mm row pitch, at least 1.5 mm clear of the frame. Earlier keys were 9.2 mm tall on 11.1 mm rows, which spread the keyboard over 68 mm and put Back, joystick and Menu 62 to 74 mm from the base, beyond a comfortable thumb reach. The fix was near-square keys, built up from the base. When the body grew for the stock screen, the keyboard grew 11% with it, keeping its proportions: the whole block (navigation row, five rows) is now 57 mm long, the bottom row 6.5 mm from the base edge and the navigation row 49 to 64 mm (it was 45 to 57 mm). The joystick is 5.5 mm further from the base than before, so thumb reach is the first thing to check on the mock-up.
 - Microphone centred below the keys.
 - **Talk and make keys:** two rows of four wide keys above the navigation row, each marked with a plain outlined shape. Together they spell out the phone's purpose: talk on top, make below.
 
@@ -143,9 +143,24 @@ The core hardware is benchmarked against a current entry-level flagship phone, b
 
 | | |
 |---|---|
-| Cell | 64 × 62.4 mm, about 4 mm thick, nearly the full width of the bay |
-| Capacity | About 2,850 mAh (estimate) |
-| Below it | A 34 × 5 mm sub-board for USB-C and the speaker |
+| Pack | 65 × 63.6 mm, 4 mm thick, nearly the full width of the bay; it presses onto sprung contacts, so there is no cable to unplug |
+| Capacity | About 2,950 mAh (estimate) |
+| Below it | The USB-C port in the middle, a small charging board to its left and the speaker to its right |
+
+### Internal architecture
+
+Every part inside the phone now has a size and a place. The model's **See inside** button shows them, each drawn with its details and labelled, with a line on what it is for (point at a part, or pull the layers apart); `ENGINEERING.md` (3.6, 4.3, 4.4) has the tables; `node tools/fit-check.js` checks that everything fits. It passes: nothing overlaps and nothing leaves its half. The sizes are typical for each kind of part until real ones are chosen.
+
+- **Keyboard half:** the keyboard module under the deck, then a heat spreader, then the battery filling the middle. At the base, the USB-C port in the centre, a charging board to its left, the speaker to its right. Power and USB run to the hinge in a thin flex **under** the battery, so the battery lifts out with nothing over it and nothing to unplug.
+- **Screen half:** behind the display, a plate that carries it, then one main board from the hinge to the glass band, with the chip under the metal part of the back (its heat sink). The card reader sits beside the board. Under the glass band: the cover screen with an antenna either side, then the haptic motor, then the rear camera in the middle of the contactless coil. The front camera, earpiece and top microphone share the last 7 mm.
+- **Through the hinge:** one flex (power, USB, keyboard, controls, microphones), a graphite heat strap, and a thin aerial cable to the keyboard half's frame antenna.
+
+What laying it out changed:
+
+- **The body grew 1 mm wider and 1.2 mm longer per half** (to 73 × 87.6 mm). The stock screen has a connector tail of about 3.8 mm at one end, and the front camera needs the other end. 86.4 mm was 1 mm short of holding both with equal borders.
+- **The rear camera sets the thickness.** Its module can be at most 5.5 mm tall for the back to stay flush at 7.5 mm.
+- **The front camera must be a small-tip type** (2.4 mm barrel); an ordinary 3 mm one does not fit.
+- The main board has 1.65 mm of depth to spare, the charging board is 60% bigger than first drawn without shortening the battery, and the haptic motor has its own bay under the cover screen.
 
 ### Heat
 
@@ -178,7 +193,7 @@ Pro-level cooling (memory beside the chip, a metal-over-foam pad, a large vapour
 
 ### Ergonomics
 
-- **Width: 72 mm, halves 6:5.** At the original 56 mm, ten keys per row gave a 5.0 mm pitch with the outer keys only 0.2 mm from the raised frame, which looked jammed and was cramped for thumbs. Widening to 60 mm (golden proportion kept) gave 5.2 mm. Research on keyboard phones showed width matters most (the best-loved ones were about 67 to 72 mm), so the phone was widened again to 65.5 mm, keeping its 82 mm closed length: each half became exactly 6:5 and the golden proportion was retired. In December 2026 the screen changed from a custom 3.5 in cut to a stock 3.92 in panel, and the body grew around it to 72 × 86.4 mm per half, still exactly 6:5 and at the top of the width range the research favoured. Keys have a 6.4 mm pitch, 1.5 mm clear of the frame:
+- **Width: 73 mm, halves 6:5.** At the original 56 mm, ten keys per row gave a 5.0 mm pitch with the outer keys only 0.2 mm from the raised frame, which looked jammed and was cramped for thumbs. Widening to 60 mm (golden proportion kept) gave 5.2 mm. Research on keyboard phones showed width matters most (the best-loved ones were about 67 to 72 mm), so the phone was widened again to 65.5 mm, keeping its 82 mm closed length: each half became exactly 6:5 and the golden proportion was retired. In December 2026 the screen changed from a custom 3.5 in cut to a stock 3.92 in panel, and the body grew around it to 72 × 86.4 mm per half. Laying out the inside showed that was 1 mm too short for the panel's connector tail and the front camera, so it became 73 × 87.6 mm, still exactly 6:5 and just past the top of the width range the research favoured. Keys have a 6.5 mm pitch, 1.5 mm clear of the frame:
 
 | Width | Key pitch | Clear of frame | Closed | Open |
 |---|---|---|---|---|
@@ -186,10 +201,11 @@ Pro-level cooling (memory beside the chip, a metal-over-foam pad, a large vapour
 | 60 mm (φ²) | 5.2 mm | 1.5 mm | 82 × 60 mm | 157 mm |
 | 65.5 mm (6:5, custom screen) | 5.8 mm | 1.5 mm | 82 × 65.5 mm | 157 mm |
 | 64 mm | 5.6 mm | 1.5 mm | 88 × 64 mm | 168 mm |
-| **72 mm (chosen, 6:5, stock screen)** | **6.4 mm** | **1.5 mm** | **90 × 72 mm** | **173 mm** |
+| 72 mm (6:5, stock screen, first fit) | 6.4 mm | 1.5 mm | 90 × 72 mm | 173 mm |
+| **73 mm (chosen, 6:5, stock screen and its parts)** | **6.5 mm** | **1.5 mm** | **91 × 73 mm** | **175 mm** |
 
-- The wider body also gave a bigger screen (3.92 in) and battery (about 2,850 mAh).
-- **Confirm by hand:** print a keyboard mock-up at 72 mm and type on it (speed, errors, thumb strain) before tooling.
+- The wider body also gave a bigger screen (3.92 in) and battery (about 2,950 mAh).
+- **Confirm by hand:** print a keyboard mock-up at 73 mm and type on it (speed, errors, thumb strain) before tooling.
 - The mock-up also tests the weight and balance in the hand, reaching the zoom slider and power button, and the edges of the battery door.
 - **What keyboard phones teach (research, November 2026):**
   - The best-loved keyboard phones were wider than this one (about 67 to 72 mm), and the most praised one gained its reputation partly by widening its keyboard. Width is the single biggest factor, which is why the phone went from 60 to 65.5 mm, and part of why growing to 72 mm for the stock screen was an easy choice.
@@ -254,13 +270,14 @@ Not designed yet:
 - Open: confirming that with Google, and its minimum screen size rule; the chip vendor's update commitment; testing the curated apps; email; screen-by-screen interface design.
 
 **Hardware**
-- Battery life on about 2,850 mAh, especially for 4K recording.
+- Battery life on about 2,950 mAh, especially for 4K recording.
+- A rear camera module no taller than 5.5 mm, and a front camera with a 2.4 mm tip: both are needed for the inside to fit (see Internal architecture).
 - Confirm on a prototype that graphite spreading is enough for 30 minutes of 4K60, and how warm the keys get.
 - Radio performance of the glass band and frame antennas, confirmed by an antenna engineer, especially with the phone shut in a pocket.
 - Dent resistance of the aluminium spine and edges after drops.
 
 **Use**
-- A keyboard mock-up at 72 mm to confirm the width and the thumb reach by hand.
+- A keyboard mock-up at 73 mm to confirm the width and the thumb reach by hand.
 - Vlogging (the front camera is only rated for calls) and a tripod mount. One idea: a clip-on cage with a tripod thread that also acts as an extra heat sink for long shoots.
 
 **Name and identity (working idea)**
@@ -273,7 +290,8 @@ Not designed yet:
 ## Files
 
 - `index.html`: the interactive 3D model, self-contained apart from three.js and Google Fonts from their CDNs. Generated from `model.html` by `node tools/wrap.js`.
-- `model.html`: the source of the model.
+- `model.html`: the source of the model. It also holds the internal parts list (`PARTS`).
+- `tools/fit-check.js`: checks the parts list: every part inside its half, no overlaps, and the stack of parts through six points.
 - `screens/`: the screen designs for the ink interface: 19 app screens and 7 setup steps (see `screens/README.md`).
 - `SOFTWARE.md`: the software foundation: principles, base system, controls, home, core and curated apps, the switches in software, signals, accessibility and open questions.
 - `ENGINEERING.md`: the engineering brief for the team: construction, internal layout and stack-ups of each half, hinge, every fastener, electrical architecture, heat, antennas, sealing, assembly and repair, testing and the risk list.

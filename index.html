@@ -90,6 +90,44 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
 
 .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); padding-top: 6px; }
 .spec { min-width: 0; padding-block: 14px 4px; }
+.inside { border-top: 1px solid var(--line); padding: 14px 0 10px; }
+.inside h2, .parts h3 { margin: 0 0 6px; font: 500 11px/1.4 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.inside p { margin: 0 0 12px; max-width: 80ch; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 32px; }
+.part { display: flex; align-items: flex-start; gap: 9px; width: 100%; padding: 7px 0; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.part i { flex: none; width: 10px; height: 10px; border-radius: 2px; margin-top: 5px; }
+.part div { flex: 1; min-width: 0; }
+.part strong { display: flex; align-items: baseline; gap: 12px; font-weight: 600; }
+.part strong span { margin-left: auto; font: 400 12px/1.4 var(--f-mono); color: var(--muted); white-space: nowrap; }
+.part em { display: block; font-style: normal; color: var(--muted); font-size: 13px; line-height: 1.4; max-width: 54ch; }
+.part:hover strong, .part.hot strong, .part[aria-pressed="true"] strong { color: var(--accent); }
+.part:focus-visible, .co:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the see-inside overlay on the stage: labels with leader lines, a legend, and a card for the chosen part */
+.xr { position: absolute; inset: 0; pointer-events: none; }
+.xr svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xr path { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.5; }
+.xr circle { fill: var(--fg); opacity: 0.7; }
+.xr path.on { stroke: var(--accent); stroke-width: 1.6; opacity: 1; }
+.xr circle.on { fill: var(--accent); opacity: 1; }
+.co, .chip {
+  display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--fg); font: 500 11px/1 var(--f-ui); white-space: nowrap; cursor: pointer; pointer-events: auto;
+}
+.co { position: absolute; left: 0; top: 0; height: 18px; padding: 0 6px 0 5px; }
+.co i, .chip i, .pcard i { flex: none; width: 8px; height: 8px; border-radius: 2px; }
+.co.on, .co:hover { border-color: var(--accent); color: var(--accent); }
+.legend { position: absolute; left: 12px; right: 12px; top: 38px; display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { height: 22px; padding: 0 8px 0 7px; }
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pcard {
+  position: absolute; left: 12px; bottom: 12px; max-width: min(460px, calc(100% - 24px)); padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 2px; font-size: 12.5px; line-height: 1.4;
+  background: var(--surface); background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+.pcard b { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
+.pcard small { color: var(--muted); font: 11px/1.45 var(--f-mono); }
 .spec h2 { margin: 0 0 6px; font: 500 11px/1.4 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .spec p { margin: 0; max-width: 46ch; }
 .dims { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
@@ -111,7 +149,13 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   <section class="stage" id="stage" aria-label="3D model of the flip phone">
     <canvas id="phone-canvas" aria-label="Rotatable 3D flip phone. Drag to turn it, tap it to open or close."></canvas>
     <div class="tag tl" id="hinge-tag">Hinge 165°</div>
-    <div class="tag bl">Drag to turn. Scroll or pinch to zoom. Tap the phone to open or close it.</div>
+    <div class="tag bl" id="hint">Drag to turn. Scroll or pinch to zoom. Tap the phone to open or close it.</div>
+    <div class="xr" id="xr" hidden>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="callouts"></div>
+      <div class="legend" id="legend" role="group" aria-label="What to show inside"></div>
+      <div class="pcard" id="pcard" aria-live="polite"></div>
+    </div>
     <div class="fallback" id="fallback" hidden>The 3D view needs WebGL, which did not start in this browser.</div>
   </section>
 
@@ -162,10 +206,17 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
       <button class="btn" type="button" id="incoming" aria-pressed="false">Incoming call</button>
       <button class="btn" type="button" id="missed" aria-pressed="false">Missed call</button>
       <button class="btn" type="button" id="viewfinder" aria-pressed="false">Cover viewfinder</button>
+      <button class="btn" type="button" id="xray" aria-pressed="false">See inside</button>
       <button class="btn" type="button" id="battery" aria-pressed="false">Battery door off</button>
       <button class="btn" type="button" id="spin" aria-pressed="true">Turntable</button>
     </div>
   </div>
+
+  <section class="inside" id="inside" aria-label="Inside the phone" hidden>
+    <h2>Inside</h2>
+    <p>Every part: what it is for, and its size in millimetres (length × width × height). The sizes are typical for each kind of part until real ones are chosen. Point at a row to light the part in the model; click to keep it picked out. On the model, Pull apart separates the layers, and each coloured chip shows one kind of part alone.</p>
+    <div class="parts" id="parts"></div>
+  </section>
 
   <section class="specs" aria-label="Specification">
     <div class="spec">
@@ -235,8 +286,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     <div class="spec">
       <h2>Battery and cards</h2>
       <dl class="dims">
-        <dt>Battery</dt><dd>User-replaceable, 64 × 62.4 mm, about 2,850 mAh (estimate). It fills the keyboard half, so the phone is bottom-heavy</dd>
-        <dt>Board</dt><dd>Main board in the screen half beside the card reader; a small sub-board for USB-C and the speaker at the base</dd>
+        <dt>Battery</dt><dd>User-replaceable, 65 × 63.6 mm, about 2,950 mAh (estimate). It fills the keyboard half, so the phone is bottom-heavy</dd>
+        <dt>Board</dt><dd>Main board in the screen half beside the card reader; a small charging board and the speaker either side of the USB-C port at the base. Press See inside for every part</dd>
         <dt>Door</dt><dd>The whole back of the keyboard half, hooked under the frame at the hinge end and clamped by two flush Torx T5 screws, so a drop cannot knock it off. Gasket underneath; the cell lifts out by a pull tab, no glue</dd>
         <dt>Tool</dt><dd>T5 bit, in any precision screwdriver set</dd>
         <dt>Cards</dt><dd>One nano SIM and one microSD, on a double-sided tray halfway along the left edge of the screen half. Shut, it sits right over the connection switch</dd>
@@ -264,7 +315,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     </div>
     <div class="spec">
       <h2>Inside, top half</h2>
-      <p>One sheet of glass over the whole face. Under it, a stock 3.92 in OLED display (touch off in our interface), 65.4 × 75.1 mm, with slim 3.3 mm sides and equal 5.6 mm ends, with the front camera on the centre line above it. The earpiece is a slit between the glass and the lip above the camera, facing the ear.</p>
+      <p>One sheet of glass over the whole face. Under it, a stock 3.92 in OLED display (touch off in our interface), 65.4 × 75.1 mm, with slim 3.8 mm sides and equal 6.2 mm ends: its connector hides in the border by the hinge, and the front camera sits on the centre line in the border above it. The earpiece is a slit between the glass and the lip above the camera, facing the ear.</p>
     </div>
     <div class="spec">
       <h2>Inside, bottom half</h2>
@@ -273,9 +324,9 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     <div class="spec">
       <h2>Size</h2>
       <dl class="dims">
-        <dt>Closed</dt><dd>90 × 72 × 17 mm, flush camera</dd>
+        <dt>Closed</dt><dd>91 × 73 × 17 mm, flush camera</dd>
         <dt>Clearance</dt><dd>Screen sits 0.7 mm clear of the keys when shut</dd>
-        <dt>Open flat</dt><dd>173 × 72 mm</dd>
+        <dt>Open flat</dt><dd>175 × 73 mm</dd>
         <dt>Proportion</dt><dd>Each half 6:5, open 12:5</dd>
         <dt>Weight</dt><dd>About 195 to 215 g (estimate)</dd>
       </dl>
@@ -359,13 +410,106 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // ---------- dimensions (1 unit = 1 cm) ----------
   // proportion: each half is exactly 6:5 (length : width), so open the phone is 12:5. The size is set
   // by the screen: a stock 3.92 in OLED (65.4 x 75.1 mm of pixels, 1080 x 1240) instead of a custom
-  // cut. 72 mm wide gives the panel 3.3 mm each side (its own edge, the glass seal and the lip), and
-  // 6:5 then makes each half 86.4 mm long. It was 65.5 x 78.5 mm around a custom 3.5 in panel.
+  // cut. Along the length the half must hold the lip, the glass seal, the panel's 3.8 mm connector
+  // tail, the pixels, the front camera, the seal and the lip again: 87.4 mm at least. 73 mm wide
+  // makes each half 87.6 mm at 6:5, with equal 6.2 mm borders at both ends and 3.8 mm at the sides.
+  // (72 x 86.4 mm was 1 mm too short for the tail and the camera; before the stock panel it was
+  // 65.5 x 78.5 mm.)
   var PHI = (1 + Math.sqrt(5)) / 2;
-  var W = 7.2, L = W * 6 / 5, T = 0.75, ZP = 0.08, SR = T + ZP, BS = 0.14;
+  var W = 7.3, L = W * 6 / 5, T = 0.75, ZP = 0.08, SR = T + ZP, BS = 0.14;
   // the inside layout was first drawn on a 73.3 mm half; along the length it scales with the phone
   // (KY), across the width the keys use their own pitch (U) so they keep a margin from the frame
   var KY = L / (5.6 * PHI * PHI / 2);
+
+  // PARTS:BEGIN
+  // ---------- inside: every part as a box ----------
+  // The internal architecture, as data. Units are millimetres: x across from the centre line, y from
+  // the hinge, d down from the half's inner face (the glass, or the keyboard deck) to its back at
+  // 7.5. tools/fit-check.js reads this block and fails if any part leaves its half or two parts
+  // overlap. The See inside view draws the same boxes. Sizes are typical for each kind of part
+  // (estimates), to be replaced by the chosen parts' drawings.
+  var Wm = W * 10, Lm = L * 10, HWm = Wm / 2, PARTS = [];
+  // opts: layer (a thin sheet, drawn see-through), shell (part of the body), through (passes through
+  // a wall on purpose), allow (ids it may overlap: a hole or cut-out is made for it)
+  function P(half, cat, id, name, x0, x1, y0, y1, d0, d1, opts) {
+    var p = { half: half, cat: cat, id: id, name: name, x0: x0, x1: x1, y0: y0, y1: y1, d0: d0, d1: d1 };
+    for (var k in (opts || {})) p[k] = opts[k];
+    PARTS.push(p);
+  }
+  var PANEL_Y0 = (Lm - 75.144) / 2 - 3.826;   // the stock panel's connector tail sits at the hinge end
+  var COVER_YC = Lm - 29.4, BAND_IN = Lm - 41.5, GLASS_X = HWm - 2.4;
+
+  // ----- screen half -----
+  P('top', 'display', 'glass', 'Cover glass', -(HWm - 1.7), HWm - 1.7, 1.7, Lm - 1.7, 0, 0.55, { layer: 1, shell: 1 });
+  P('top', 'display', 'panel', 'Main display, 3.92 in', -33.625, 33.625, PANEL_Y0, PANEL_Y0 + 79.87, 0.65, 1.4, { layer: 1 });
+  P('top', 'heat', 'spreader', 'Copper and graphite sheet', -32.5, 32.5, 7, Lm - 6.4, 1.4, 1.55, { layer: 1, allow: ['rearcam'] });
+  P('top', 'body', 'midframe', 'Midframe plate', -34.5, 34.5, 9.5, Lm - 28, 1.55, 2.15, { layer: 1, allow: ['dispflex'] });
+  P('top', 'body', 'back', 'Aluminium back', -HWm, HWm, 0, BAND_IN, 6.7, 7.5, { layer: 1, shell: 1 });
+  P('top', 'display', 'bandglass', 'Glass band', -GLASS_X, GLASS_X, BAND_IN, Lm - 2.4, 6.95, 7.5, { layer: 1, shell: 1, allow: ['rearcam', 'camcover'] });
+  P('top', 'body', 'carrier', 'Antenna carrier (plastic)', -GLASS_X, GLASS_X, BAND_IN, Lm - 2.4, 5.7, 6.1, { layer: 1, allow: ['rearcam'] });
+  P('top', 'display', 'cover', 'Cover screen, 1.91 in', -23.71, 27.61, COVER_YC - 11.2, COVER_YC + 11.2, 6.1, 6.85);
+  P('top', 'radio', 'wifi', 'Wi-Fi and Bluetooth antenna', -GLASS_X, -25, Lm - 40.5, Lm - 18.5, 6.7, 6.85);
+  P('top', 'radio', 'gnss', 'GNSS and second Wi-Fi antenna', 28.5, GLASS_X, Lm - 40.5, Lm - 18.5, 6.7, 6.85);
+  P('top', 'radio', 'nfc1', 'Contactless (NFC) coil', -16, -14.5, Lm - 18, Lm - 2.6, 6.6, 6.85);
+  P('top', 'radio', 'nfc2', 'Contactless (NFC) coil', 14.5, 16, Lm - 18, Lm - 2.6, 6.6, 6.85);
+  P('top', 'radio', 'nfc3', 'Contactless (NFC) coil', -14.5, 14.5, Lm - 4.1, Lm - 2.6, 6.6, 6.85);
+  P('top', 'radio', 'nfc4', 'Contactless (NFC) coil', -14.5, 14.5, Lm - 18, Lm - 17.2, 6.6, 6.85);
+  P('top', 'radio', 'feedL', 'Frame antenna contacts', -(HWm - 1.2), -(HWm - 2.7), Lm - 27, Lm - 24, 3, 5);
+  P('top', 'radio', 'feedR', 'Frame antenna contacts', HWm - 2.7, HWm - 1.2, Lm - 27, Lm - 24, 3, 5);
+  P('top', 'body', 'hingeL', 'Hinge mount', -30, -12, 1.7, 8.5, 2.2, 6.7);
+  P('top', 'body', 'hingeR', 'Hinge mount', 12, 30, 1.7, 8.5, 2.2, 6.7);
+  P('top', 'board', 'hingeflex', 'Hinge flex, heat strap and coax', -11, 11, 0, 9.3, 3, 5.2, { through: 1 });
+  P('top', 'board', 'dispflex', 'Main display flex', -8, 8, PANEL_Y0, 12.5, 1.55, 1.95);
+  P('top', 'board', 'boardA', 'Main board', -18.5, 34.5, 9.5, BAND_IN - 0.2, 3.8, 6.6);
+  P('top', 'board', 'boardW', 'Main board', -34.5, -18.5, 9.5, 35.5, 3.8, 6.6);
+  // under the glass band the board is thinner, and stops short of the antenna on the right
+  P('top', 'board', 'boardB', 'Main board', -18.5, 27.5, BAND_IN - 0.2, BAND_IN + 13.4, 3.8, 5.7);
+  P('top', 'board', 'chip', 'Main chip and memory (under the metal back)', 2, 16, 14, 28, 5.2, 6.6, { allow: ['boardA'] });
+  P('top', 'heat', 'backgraphite', 'Graphite to the back', -18, 34, 10, BAND_IN - 1, 6.6, 6.7, { layer: 1 });
+  P('top', 'board', 'card', 'SIM and microSD reader', -HWm, -19, Lm / 2 - 7.5, Lm / 2 + 7.5, 2.8, 4.7, { through: 1 });
+  P('top', 'sound', 'haptic', 'Haptic motor', -17, 17, Lm - 27.1, Lm - 19.1, 2.1, 5.6);
+  P('top', 'camera', 'rearcam', 'Rear camera', -5, 5, Lm - 17, Lm - 7, 1.5, 7, { allow: ['spreader', 'carrier', 'bandglass'] });
+  P('top', 'camera', 'camcover', 'Rear camera cover (sapphire)', -4, 4, Lm - 16, Lm - 8, 7.1, 7.4, { allow: ['bandglass'] });
+  P('top', 'camera', 'frontcam', 'Front camera', -1.2, 1.2, Lm - 5.06, Lm - 2.66, 0.6, 2.6);
+  P('top', 'camera', 'frontbase', 'Front camera', -2.75, 2.75, Lm - 6.61, Lm - 1.11, 2.6, 4.2, { pocket: 1 });
+  P('top', 'camera', 'flash', 'Flash and colour light', 6.7, 10.3, Lm - 13.8, Lm - 10.2, 6.15, 6.85);
+  P('top', 'camera', 'proxL', 'Proximity and light sensors', -4.8, -3.6, Lm - 4.5, Lm - 3.3, 0.6, 1.6);
+  P('top', 'camera', 'proxR', 'Proximity and light sensors', 3.6, 4.8, Lm - 4.5, Lm - 3.3, 0.6, 1.6);
+  P('top', 'sound', 'receiver', 'Earpiece', -19, -7, Lm - 7.6, Lm - 1.6, 1.7, 3.9);
+  P('top', 'sound', 'earduct', 'Earpiece sound channel', -7, 5, Lm - 2.4, Lm - 1.7, 0.55, 1.7);
+  P('top', 'sound', 'topmic', 'Top microphone', -1.75, 1.75, Lm - 4, Lm - 1.2, 4.4, 5.4);
+  P('top', 'sound', 'rearmic', 'Rear microphone', -10.25, -6.75, Lm - 13.3, Lm - 10.7, 6.15, 6.85);
+  P('top', 'board', 'hall', 'Lid sensor', 25, 27, Lm - 11.1, Lm - 9.1, 1.6, 2.4);
+
+  // ----- keyboard half -----
+  P('bottom', 'body', 'deck', 'Keyboard deck', -HWm, HWm, 0, Lm, 0, 0.6, { layer: 1, shell: 1 });
+  P('bottom', 'keys', 'keys', 'Key switches, backlight and keyboard flex', -33.5, 33.5, 3, Lm - 6.3, 0.6, 1.9, { layer: 1 });
+  P('bottom', 'heat', 'kbspread', 'Graphite spreader and insulation', -32.5, 32.5, 9.2, Lm - 14, 1.9, 2.4, { layer: 1 });
+  P('bottom', 'power', 'cell', 'Battery cell', -32.5, 32.5, 9.7, Lm - 17.8, 2.4, 6.4);
+  P('bottom', 'power', 'pcm', 'Battery protection board', -32.5, 32.5, Lm - 17.8, Lm - 14.3, 2.4, 6.4);
+  P('bottom', 'body', 'door', 'Battery door', -GLASS_X, GLASS_X, 4.4, Lm - 2.4, 6.7, 7.5, { layer: 1, shell: 1 });
+  P('bottom', 'body', 'khingeL', 'Hinge mount', -30, -12, 1.7, 8.5, 2, 6.4);
+  P('bottom', 'body', 'khingeR', 'Hinge mount', 12, 30, 1.7, 8.5, 2, 6.4);
+  P('bottom', 'board', 'khingeflex', 'Hinge flex, heat strap and coax', -11, 11, 0, 9, 2.4, 5.2, { through: 1 });
+  // power and USB run under the battery, in a channel in the insulation, so the battery lifts out freely
+  P('bottom', 'board', 'mainflex', 'Power and USB flex (under the battery)', -11, 11, 9, Lm - 13.3, 2.15, 2.4, { allow: ['kbspread'] });
+  P('bottom', 'keys', 'silent', 'Silent switch', -HWm, -32.8, 10, 16, 2.5, 5, { through: 1 });
+  P('bottom', 'keys', 'conn', 'Connection switch', -HWm, -32.8, Lm / 2 - 6, Lm / 2 + 6, 2.5, 5, { through: 1 });
+  P('bottom', 'keys', 'power', 'Power button and fingerprint reader', 32.8, HWm, 10, 16, 2.5, 5, { through: 1 });
+  P('bottom', 'keys', 'zoom', 'Zoom slider', 32.8, HWm, Lm / 2 - 6, Lm / 2 + 6, 2.5, 5, { through: 1 });
+  P('bottom', 'power', 'contacts', 'Battery contacts', -22, -10, Lm - 14.3, Lm - 13.3, 3.5, 5.5);
+  P('bottom', 'power', 'sub', 'Charging board (USB, charger, fuel gauge)', -28.5, -5.5, Lm - 13.3, Lm - 2.5, 3.3, 5.5);
+  P('bottom', 'power', 'sub2', 'Charging board (USB, charger, fuel gauge)', -5.5, 6, Lm - 13.3, Lm - 9.6, 3.3, 5.5);
+  P('bottom', 'power', 'usb', 'USB-C port', -4.5, 4.5, Lm - 9.1, Lm, 2.15, 5.35, { through: 1 });
+  P('bottom', 'sound', 'speaker', 'Base speaker', 7, 22, Lm - 12.4, Lm - 1.4, 2.6, 5.6);
+  P('bottom', 'sound', 'basemic', 'Base microphone', -11.5, -8, Lm - 4.2, Lm - 1.5, 2.1, 3.1);
+  P('bottom', 'sound', 'chinmic', 'Keyboard microphone', -1.75, 1.75, Lm - 5.9, Lm - 3.4, 0.6, 1.6);
+  P('bottom', 'body', 'postL', 'Door screw post', -(HWm - 3.4), -(HWm - 7), Lm - 7.2, Lm - 3.6, 2, 6.7);
+  P('bottom', 'body', 'postR', 'Door screw post', HWm - 7, HWm - 3.4, Lm - 7.2, Lm - 3.6, 2, 6.7);
+  P('bottom', 'board', 'magnet', 'Lid magnet', 25, 27.5, Lm - 11.4, Lm - 8.8, 2, 3);
+  P('bottom', 'radio', 'kfeedL', 'Frame antenna contacts', -(HWm - 1.2), -(HWm - 2.7), Lm - 27, Lm - 24, 3, 5);
+  P('bottom', 'radio', 'kfeedR', 'Frame antenna contacts', HWm - 2.7, HWm - 1.2, Lm - 27, Lm - 24, 3, 5);
+  // PARTS:END
 
   // G2 (curvature-continuous) corners. A plain radius jumps from zero curvature on the straight edge
   // to 1/r on the arc, which shows as a hard line in reflections on a bead-blasted edge. Here each
@@ -716,8 +860,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   }
 
   // ---------- screen texture ----------
-  // the stock 3.92 in panel's pixels, 65.45 x 75.14 mm, centred: 3.3 mm at the sides and equal
-  // 5.6 mm at both ends, with the front camera in the far-end border
+  // the stock 3.92 in panel's pixels, 65.45 x 75.14 mm, centred: 3.8 mm at the sides and equal
+  // 6.2 mm at both ends: the panel's connector tail at the hinge end, the front camera at the far end
   var DW = 6.545, DH = 7.514;
   var SCREEN_SIDE = (W - DW) / 2, SCREEN_END = (L - DH) / 2, D0 = SCREEN_END;
   var screenCanvas = document.createElement('canvas');
@@ -989,7 +1133,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // equally thick (symmetry), and they meet at one even 0.3 mm seam all round, with four soft bumpers
   // between them. The screen sits 0.7 mm clear of the key tops (keys stand 0.86 mm proud of the deck).
   // The keyboard lip is 2.8 mm wide (keys keep 1.5 mm clear of it); the screen lip is 1.7 mm, which
-  // leaves the glass 1.6 mm beyond the pixels each side: the panel's own 0.9 mm edge plus a 0.7 mm seal.
+  // leaves the glass 2.1 mm beyond the pixels each side: the panel's own 0.9 mm edge, a 0.7 mm seal
+  // and 0.5 mm to spare.
   var RIM_H = 0.065, LIP_W = 0.28, LIP_WT = 0.17, LIP_RI = 0.03;
   // thumb notch: at the centre of the base end the keyboard half's lip dips in a smooth scoop, 14 mm
   // across, down to the deck, so shut there is a 1 mm opening under the screen half's lip for a thumb
@@ -1125,7 +1270,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   var rearMic = new THREE.Mesh(micGeo, holeMat);
   rearMic.rotation.y = Math.PI; rearMic.position.set(-0.85, camY, -T - 0.004); top.add(rearMic);
   var topMic = new THREE.Mesh(micGeo, holeMat);
-  topMic.rotation.x = -Math.PI / 2; topMic.position.set(0, L + 0.003, -T / 2); top.add(topMic);
+  // the top mic's port is 4.9 mm down from the face, not on the mid-line, to clear the front camera
+  topMic.rotation.x = -Math.PI / 2; topMic.position.set(0, L + 0.003, -0.49); top.add(topMic);
 
   // ---------- battery door: the whole back of the keyboard half ----------
   // One replaceable cell. The door hooks under the frame at the hinge end and is clamped at the far
@@ -1307,15 +1453,22 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // and the speaker. The cell runs full width between the screw rows, from the hinge-end screws down
   // to that sub-board.
   var D1_Y0 = -L + BS + 0.1, D1_Y1 = -DOOR_HINGE;
-  var BAT_Y1 = D1_Y1 - 0.53, BAT_Y0 = -L + 1.43, SUB_Y1 = BAT_Y0 - 0.12, SUB_Y0 = D1_Y0 + 0.54;
-  var subBoard = new THREE.ShapeGeometry(rrShape(-1.7, SUB_Y0, 1.7, SUB_Y1, 0.06, 0.06), 8);
-  var subCan = new THREE.ShapeGeometry(rrShape(-1.5, SUB_Y0 + 0.1, 1.5, SUB_Y1 - 0.1, 0.04, 0.04), 6);
+  var BAT_Y1 = D1_Y1 - 0.53, BAT_Y0 = -L + 1.43;
+  // what shows beside the battery with the door off, taken from the parts list (PARTS)
+  function bayShape(id, r) {
+    var q = PARTS.filter(function (o) { return o.id === id; })[0];
+    var yEnd = Math.min(q.y1, Lm - 2.6);   // the rest is under the rim of the opening
+    // onBack mirrors x, so the footprint is built mirrored
+    return new THREE.ShapeGeometry(rrShape(-q.x1 / 10, -yEnd / 10, -q.x0 / 10, -q.y0 / 10, r, r), 6);
+  }
+  var subMat = new THREE.MeshStandardMaterial({ color: srgb(0x1d3328), roughness: 0.6 });
   var doorKb = buildDoor({
     half: bottom, y0: D1_Y0, y1: D1_Y1, rb: DOOR_RF, rt: DOOR_RT, screwY: [D1_Y0 + 0.3],
     bat: { x0: -(W / 2 - 0.4), x1: W / 2 - 0.4, y0: BAT_Y0, y1: BAT_Y1 }, tabAtTop: true, label: 'Battery',
     extras: [
-      { geo: subBoard, mat: new THREE.MeshStandardMaterial({ color: srgb(0x1d3328), roughness: 0.6 }), z: -T - 0.003 },
-      { geo: subCan, mat: portInnerMat, z: -T - 0.004 }
+      { geo: bayShape('sub', 0.05), mat: subMat, z: -T - 0.003 },
+      { geo: bayShape('sub2', 0.03), mat: subMat, z: -T - 0.003 },
+      { geo: bayShape('speaker', 0.06), mat: portInnerMat, z: -T - 0.004 }
     ]
   });
   var doorLift = 0, doorOff = false;
@@ -1433,7 +1586,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   // Front camera on the centre line above the screen, as close to the end as the glass allows.
   var ear = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(-0.5, -0.02, 0.5, 0.02, 0.019, 0.019), 6), holeMat);
   ear.position.set(0, L - LIP_WT - 0.022, 0.007); top.add(ear);
-  var fcY = L - 0.385;
+  var fcY = L - 0.386;
   var fcRing = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.135, 32), new THREE.MeshStandardMaterial({ color: srgb(0x1b1c1f), roughness: 0.4, metalness: 0.5 }));
   fcRing.position.set(0, fcY, 0.006); top.add(fcRing);
   var fcLens = new THREE.Mesh(new THREE.CircleGeometry(0.1, 32), lensCoreMat);
@@ -1452,6 +1605,714 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   var meshes = [];
   root.traverse(function (o) { if (o.isMesh) { o.castShadow = true; meshes.push(o); } });
 
+  // ---------- see inside ----------
+  // The parts list (PARTS) drawn on its own layer, inside a ghost of the body. The view swaps the
+  // camera to that layer, so nothing of the outside has to be hidden by hand. Each part is a box
+  // with its details painted on its two large faces (PAINT); labels with leader lines say what is
+  // what, and INFO holds a short name and a plain description for each.
+  var CAT = {
+    display: ['Screens and glass', 0x6fa8dc, 'Screens'], board: ['Boards and cables', 0x4c9a6a, 'Boards'],
+    power: ['Battery and charging', 0xe0a43a, 'Power'], camera: ['Cameras and sensors', 0x9b7fe0, 'Cameras'],
+    sound: ['Sound and haptics', 0xe07f9b, 'Sound'], radio: ['Radios', 0xe0603f, 'Radios'],
+    keys: ['Keys and controls', 0x5cc4c0, 'Controls'], heat: ['Heat', 0xc8c2b4, 'Heat'], body: ['Body', 0x8a8f96, 'Body']
+  };
+  // name in PARTS: [short label, what it is for, 1 if too minor for a label of its own]
+  var INFO = {
+    'Cover glass': ['Cover glass', 'One sheet of glass over the whole inner face. The display is glued to the back of it.'],
+    'Main display, 3.92 in': ['Main display', 'The screen: a stock OLED panel, 1080 × 1240. Its connector tail hides in the border by the hinge.'],
+    'Copper and graphite sheet': ['Heat sheet', 'Spreads hot spots out behind the display. Cut away round the rear camera.'],
+    'Midframe plate': ['Midframe plate', 'A stiff plate screwed on over the main board. It carries the display.'],
+    'Aluminium back': ['Metal back', 'Part of the body. The main chip sheds its heat through it.'],
+    'Glass band': ['Glass band', 'Black glass on the back. Radio passes through it, and it covers the cover screen, flash and antennas.'],
+    'Antenna carrier (plastic)': ['Antenna carrier', 'A plastic sheet behind the glass band that holds the cover screen and the antennas.'],
+    'Cover screen, 1.91 in': ['Cover screen', 'Shows who is calling, missed calls and the camera viewfinder when the phone is shut.'],
+    'Wi-Fi and Bluetooth antenna': ['Wi-Fi + Bluetooth', 'An antenna printed on film inside the glass band, left of the cover screen.'],
+    'GNSS and second Wi-Fi antenna': ['GPS + Wi-Fi 2', 'Satellite positioning and a second Wi-Fi antenna, right of the cover screen.'],
+    'Contactless (NFC) coil': ['NFC coil', 'For tap to pay and pairing. It loops round the rear camera.'],
+    'Frame antenna contacts': ['Antenna contacts', 'Springs that join the inside to the metal frame at the far end, which is the mobile network antenna.'],
+    'Hinge mount': ['Hinge mounts', 'Solid blocks that the hinge screws into.'],
+    'Hinge flex, heat strap and coax': ['Hinge cables', 'Everything that crosses the hinge: power and data, a graphite heat strap and one antenna cable.'],
+    'Main display flex': ['Display cable', 'Folds from the display\'s tail back to the main board.'],
+    'Main board': ['Main board', 'The computer: chip, memory, storage, modem, radios and power control on one board.'],
+    'Main chip and memory (under the metal back)': ['Chip + memory', 'The processor with its memory. It sits against the metal back, which cools it.'],
+    'Graphite to the back': ['Graphite', 'Carries the chip\'s heat into the metal back.'],
+    'SIM and microSD reader': ['SIM + microSD', 'Takes the card tray from the left edge: SIM on one side, memory card on the other.'],
+    'Haptic motor': ['Haptic motor', 'Makes the clicks and buzzes you feel.'],
+    'Rear camera': ['Rear camera', '48 to 50 MP with stabilisation. It runs the full depth of this half, so it sets how thin the phone can be.'],
+    'Rear camera cover (sapphire)': ['Camera cover', 'A scratch-proof sapphire window, set 0.1 mm below the back.', 1],
+    'Front camera': ['Front camera', 'For video calls. A small-tip type, so it fits in the border above the display.'],
+    'Flash and colour light': ['Flash', 'White flash, plus a colour light that signals missed calls and charging.'],
+    'Proximity and light sensors': ['Sensors', 'Switch the screen and keys off at your ear, and set the screen brightness.'],
+    'Earpiece': ['Earpiece', 'The speaker for calls. Its sound reaches the slit above the display through a channel.'],
+    'Earpiece sound channel': ['Sound channel', 'Leads the earpiece\'s sound along the far wall to the slit.', 1],
+    'Top microphone': ['Top mic', 'A microphone in the far-end edge.'],
+    'Rear microphone': ['Rear mic', 'A microphone beside the rear camera, facing what it films.'],
+    'Lid sensor': ['Lid sensor', 'Senses the magnet in the other half, so the phone knows when it is shut.'],
+    'Keyboard deck': ['Keyboard deck', 'The top of the keyboard half, part of the body. The keys come up through it.'],
+    'Key switches, backlight and keyboard flex': ['Keyboard module', 'A click dome under every key, the backlight, and the keyboard\'s own small controller.'],
+    'Graphite spreader and insulation': ['Heat spreader', 'Graphite that spreads heat from the hinge strap, with insulation to keep it off the battery.'],
+    'Battery cell': ['Battery', 'About 2,950 mAh. Lifts out by its tab once the door is off.'],
+    'Battery protection board': ['Battery safety board', 'Guards against over-charging and short circuits. Its pads press onto sprung contacts.', 1],
+    'Battery door': ['Battery door', 'The whole back of this half. It hooks in at the hinge end and two screws hold the far end.'],
+    'Power and USB flex (under the battery)': ['Power + USB cable', 'Carries charging power and USB from the base to the hinge. It runs under the battery, so nothing lies over it.'],
+    'Silent switch': ['Silent switch', 'Mutes the ringer and alerts.'],
+    'Connection switch': ['Connection switch', 'Open, Talk or Create. Create cuts the radios\' power in hardware.'],
+    'Power button and fingerprint reader': ['Power + fingerprint', 'The power button, with the fingerprint reader built in.'],
+    'Zoom slider': ['Zoom slider', 'A sprung slider: zoom in the camera, volume elsewhere.'],
+    'Battery contacts': ['Battery contacts', 'Sprung pins the battery presses onto. No cable to unplug.', 1],
+    'Charging board (USB, charger, fuel gauge)': ['Charging board', 'The charger and the fuel gauge, right beside the port and the battery.'],
+    'USB-C port': ['USB-C port', 'Charging and data. Sealed against water.'],
+    'Base speaker': ['Speaker', 'The loudspeaker, behind the right-hand grille.'],
+    'Base microphone': ['Base mic', 'A microphone behind the left-hand grille.'],
+    'Keyboard microphone': ['Keyboard mic', 'A microphone under the small hole below the keys.'],
+    'Door screw post': ['Door screw posts', 'Steel threads for the two battery door screws.'],
+    'Lid magnet': ['Lid magnet', 'The lid sensor in the screen half senses this when the phone is shut.']
+  };
+  var XRAY = 1, xray = false, insideBuilt = false;
+  var hot = null, sel = null, catOnly = null, labelsOn = true, ex = 0, exT = 0, stageW = 0, stageH = 0, hoverXY = null;
+  var ghostMat = new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.1, roughness: 0.6, metalness: 0, depthWrite: false, side: THREE.DoubleSide });
+  var ghostLine = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.5 });
+  [[bottom, slabGeom(true)], [top, slabGeom(false)], [spine, spineGeom(spineLen)]].forEach(function (q) {
+    var gm = new THREE.Mesh(q[1], ghostMat); gm.layers.set(XRAY); gm.renderOrder = 3; q[0].add(gm);
+    var ln = new THREE.LineSegments(new THREE.EdgesGeometry(q[1], 30), ghostLine); ln.layers.set(XRAY); q[0].add(ln);
+  });
+  scene.traverse(function (o) { if (o.isLight) o.layers.enable(XRAY); });
+  ground.layers.enable(XRAY);
+
+  // ----- drawing a part's face -----
+  var SILVER = '#c6cbd1', STEEL = '#8a9098', GOLD = '#d9b65c', INKY = '#17191d', FONT = '"Instrument Sans", system-ui, sans-serif';
+  function hexCss(hx) { return '#' + ('00000' + hx.toString(16)).slice(-6); }
+  function shade(hx, k) {   // k from -1 (black) through 0 (the colour) to 1 (white)
+    var r = hx >> 16 & 255, g = hx >> 8 & 255, b = hx & 255, to = k < 0 ? 0 : 255, a = Math.abs(k);
+    return 'rgb(' + Math.round(r + (to - r) * a) + ',' + Math.round(g + (to - g) * a) + ',' + Math.round(b + (to - b) * a) + ')';
+  }
+  // A pen draws on one face of part q in millimetres. face is 'in' (towards the phone's inner
+  // face) or 'out' (towards its back); p.x and p.y turn a true position (mm from the centre line,
+  // mm from the hinge) into a place on that face, so both faces show a feature where it really is.
+  function pen(c, S, q, face) {
+    var p = { w: q.x1 - q.x0, h: q.y1 - q.y0, face: face }, base = CAT[q.cat][1];
+    p.col = function (k) { return shade(base, k); };
+    p.x = function (xt) { return face === 'in' ? xt - q.x0 : q.x1 - xt; };
+    p.y = function (yt) { return q.half === 'top' ? q.y1 - yt : yt - q.y0; };
+    p.at = function (xa, xb, ya, yb) { return [Math.min(p.x(xa), p.x(xb)), Math.min(p.y(ya), p.y(yb)), Math.abs(xb - xa), Math.abs(yb - ya)]; };
+    p.all = function (d) { d = d || 0; return [d, d, p.w - 2 * d, p.h - 2 * d]; };
+    function trace(r, rad) {
+      var x = r[0] * S, y = r[1] * S, w = r[2] * S, h = r[3] * S, k = Math.max(0, Math.min(rad || 0, r[2] / 2, r[3] / 2)) * S;
+      c.beginPath(); c.moveTo(x + k, y);
+      c.arcTo(x + w, y, x + w, y + h, k); c.arcTo(x + w, y + h, x, y + h, k); c.arcTo(x, y + h, x, y, k); c.arcTo(x, y, x + w, y, k);
+      c.closePath();
+    }
+    function ink(fill, stroke, lw) {
+      if (fill) { c.fillStyle = fill; c.fill(); }
+      if (stroke) { c.strokeStyle = stroke; c.lineWidth = (lw || 0.15) * S; c.stroke(); }
+    }
+    p.rr = function (r, rad, fill, stroke, lw) { trace(r, rad); ink(fill, stroke, lw); };
+    p.dot = function (x, y, rad, fill, stroke, lw) { c.beginPath(); c.arc(x * S, y * S, rad * S, 0, Math.PI * 2); ink(fill, stroke, lw); };
+    p.cut = function (r, rad) { c.save(); c.globalCompositeOperation = 'destination-out'; trace(r, rad); c.fillStyle = '#000'; c.fill(); c.restore(); };
+    p.hole = function (x, y, rad) { c.save(); c.globalCompositeOperation = 'destination-out'; p.dot(x, y, rad, '#000'); c.restore(); };
+    p.line = function (x0, y0, x1, y1, stroke, lw) { c.beginPath(); c.moveTo(x0 * S, y0 * S); c.lineTo(x1 * S, y1 * S); ink(null, stroke, lw); };
+    p.bg = function (fill) { c.fillStyle = fill; c.fillRect(0, 0, p.w * S + 2, p.h * S + 2); };
+    p.frame = function (stroke, lw) { lw = lw || 0.2; p.rr([lw / 2, lw / 2, p.w - lw, p.h - lw], 0.3, null, stroke, lw); };
+    // text fitted into a box, turned on its side when the box is tall and narrow
+    p.label = function (s, r, fill, max, weight) {
+      var turn = r[3] > r[2] * 1.5, bw = turn ? r[3] : r[2], bh = turn ? r[2] : r[3], size = Math.min(max || 3, bh * 0.66);
+      c.font = (weight || 600) + ' ' + (size * S) + 'px ' + FONT;
+      var tw = c.measureText(s).width / S;
+      if (tw > bw * 0.92) size *= bw * 0.92 / tw;
+      if (size < 0.7) return;
+      c.save(); c.translate((r[0] + r[2] / 2) * S, (r[1] + r[3] / 2) * S); if (turn) c.rotate(-Math.PI / 2);
+      c.font = (weight || 600) + ' ' + (size * S) + 'px ' + FONT;
+      c.fillStyle = fill; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 0, size * S * 0.05); c.restore();
+    };
+    // a metal shield can with its name printed on it
+    p.can = function (r, name) {
+      p.rr(r, 0.5, SILVER, STEEL, 0.14);
+      p.rr([r[0] + 0.45, r[1] + 0.45, r[2] - 0.9, r[3] - 0.9], 0.3, null, 'rgba(255,255,255,0.6)', 0.1);
+      if (name) p.label(name, [r[0] + 0.7, r[1] + 0.7, r[2] - 1.4, r[3] - 1.4], '#39404a', 1.9);
+    };
+    // a board connector: dark body, gold pins
+    p.plug = function (r) {
+      var wide = r[2] >= r[3], n = Math.max(3, Math.round((wide ? r[2] : r[3]) / 0.6)), i, t;
+      p.rr(r, 0.25, INKY, GOLD, 0.12);
+      for (i = 1; i < n; i++) {
+        t = i / n;
+        if (wide) p.line(r[0] + r[2] * t, r[1] + 0.3, r[0] + r[2] * t, r[1] + r[3] - 0.3, GOLD, 0.1);
+        else p.line(r[0] + 0.3, r[1] + r[3] * t, r[0] + r[2] - 0.3, r[1] + r[3] * t, GOLD, 0.1);
+      }
+    };
+    p.screw = function (x, y, rad) {
+      p.dot(x, y, rad, '#a2a8b0', '#5d636b', 0.12);
+      p.line(x - rad * 0.55, y, x + rad * 0.55, y, '#4a4f57', 0.16); p.line(x, y - rad * 0.55, x, y + rad * 0.55, '#4a4f57', 0.16);
+    };
+    // n parallel tracks filling a box, along its length or across it
+    p.tracks = function (r, n, stroke, lw, across) {
+      var i, t;
+      for (i = 0; i < n; i++) {
+        t = (i + 0.5) / n;
+        if (across) p.line(r[0], r[1] + r[3] * t, r[0] + r[2], r[1] + r[3] * t, stroke, lw);
+        else p.line(r[0] + r[2] * t, r[1], r[0] + r[2] * t, r[1] + r[3], stroke, lw);
+      }
+    };
+    p.hatch = function (stroke, gap) {
+      var i; for (i = -p.h; i < p.w; i += gap) p.line(i, 0, i + p.h, p.h, stroke, 0.12);
+    };
+    p.lens = function (x, y, rad) {
+      p.dot(x, y, rad, '#0c0d10', '#3c404a', rad * 0.06);
+      p.dot(x, y, rad * 0.74, '#20233a', '#5b6082', rad * 0.05);
+      p.dot(x, y, rad * 0.46, '#121428'); p.dot(x, y, rad * 0.24, '#04050a');
+      p.dot(x - rad * 0.2, y - rad * 0.22, rad * 0.1, 'rgba(200,210,255,0.8)');
+    };
+    return p;
+  }
+  function pcb(p) {   // a bare circuit board in the part's colour: solder mask and faint tracks
+    p.bg(p.col(-0.45)); p.tracks(p.all(), Math.max(2, Math.round(p.h / 1.7)), p.col(-0.36), 0.12, true);
+  }
+  function flex(p) {   // a flat cable
+    p.bg(p.col(0.12)); p.tracks(p.all(0.4), Math.max(3, Math.round(p.w / 1.3)), p.col(-0.3), 0.3, false);
+  }
+  var Lmm = L * 10, COVER_C = L * 10 - 29.4;
+  var PAINT = {};
+  PAINT.plain = function (p, q) { p.bg(p.col(-0.08)); p.frame(p.col(-0.45)); p.label(q.item.short.toUpperCase(), p.all(0.5), p.col(-0.7), 2.2); };
+  PAINT.glass = function (p) {
+    p.bg('rgba(12,13,16,0.92)');
+    var a = p.at(-32.72, 32.72, (Lmm - 75.144) / 2, (Lmm + 75.144) / 2);
+    p.cut(a, 0.6); p.rr(a, 0.6, 'rgba(150,200,255,0.2)', 'rgba(190,220,255,0.6)', 0.15);
+    p.hole(p.x(0), p.y(Lmm - 3.86), 1.35); p.hole(p.x(-4.2), p.y(Lmm - 3.9), 0.6); p.hole(p.x(4.2), p.y(Lmm - 3.9), 0.6);
+  };
+  PAINT.glass.sym = true;
+  PAINT.panel = function (p, q) {
+    if (p.face === 'out') { p.bg('#2b2e35'); p.frame('#4a4f58'); p.label('BACK OF THE DISPLAY', p.at(-25, 25, 40, 46), '#8f96a1', 2.6); return; }
+    p.bg('#0e1016'); p.frame('#3a4252');
+    var a = p.at(-32.72, 32.72, (Lmm - 75.144) / 2, (Lmm + 75.144) / 2);
+    p.rr(a, 0.5, '#141a26', p.col(0), 0.2);
+    p.label('3.92 in OLED', [a[0] + 6, a[1] + 26, a[2] - 12, 8], p.col(0.2), 5);
+    p.label('1080 × 1240, touch layer', [a[0] + 6, a[1] + 35, a[2] - 12, 5], p.col(-0.1), 2.6, 500);
+    p.rr(p.at(-15, 15, q.y0 + 1.2, q.y0 + 2.5), 0.2, '#30343c', STEEL, 0.1);
+    p.tracks(p.at(-8, 8, q.y0 + 0.1, q.y0 + 1.1), 22, GOLD, 0.2, false);
+    p.label('CONNECTOR TAIL', p.at(-32, -17, q.y0 + 0.6, q.y0 + 3.2), '#8f96a1', 1.4);
+  };
+  PAINT.spreader = function (p) {
+    p.bg('#b9794c'); p.hatch('rgba(60,30,10,0.28)', 2.4); p.frame('#7a4a2a');
+    p.cut(p.at(-5.4, 5.4, Lmm - 17.4, Lmm - 6.2), 0.5);
+    p.label('COPPER + GRAPHITE SHEET', p.at(-26, 26, 38, 44), '#3a1f0e', 2.8);
+  };
+  PAINT.spreader.sym = true;
+  PAINT.midframe = function (p) {
+    var i, j;
+    p.bg(p.col(0.12)); p.frame(p.col(-0.4), 0.3);
+    for (i = 0; i < 3; i++) for (j = 0; j < 2; j++) p.rr([3 + i * 21.5, 5.5 + j * 21, 20, 19.5], 1.5, p.col(0.02), p.col(-0.3), 0.18);
+    [[-32.6, 11.5], [32.6, 11.5], [-32.6, 34.5], [32.6, 34.5], [-32.6, 57.6], [32.6, 57.6]].forEach(function (s) { p.screw(p.x(s[0]), p.y(s[1]), 0.9); });
+    p.cut(p.at(-8.6, 8.6, 9.5, 13), 0.6);
+    p.label('MIDFRAME PLATE', p.at(-22, 22, 30, 36), p.col(-0.6), 2.8);
+  };
+  PAINT.midframe.sym = true;
+  PAINT.back = function (p) { p.bg(p.col(0.05)); p.frame(p.col(-0.4), 0.3); p.label('ALUMINIUM BACK', p.at(-25, 25, 20, 27), p.col(-0.6), 3.2); };
+  PAINT.back.sym = true;
+  PAINT.bandglass = function (p) {
+    p.bg('#0d0e11'); p.frame('#30343c', 0.3);
+    p.rr(p.at(-22.11, 22.11, COVER_C - 9.9, COVER_C + 9.9), 0.8, 'rgba(255,255,255,0.05)', 'rgba(255,255,255,0.3)', 0.15);
+    p.hole(p.x(0), p.y(Lmm - 12), 4.1);
+    p.dot(p.x(8.5), p.y(Lmm - 12), 1.8, '#4a4636', '#6b6654', 0.15); p.hole(p.x(-8.5), p.y(Lmm - 12), 0.4);
+    p.label('GLASS BAND', p.at(-12, 12, Lmm - 5.6, Lmm - 3), '#7c828c', 1.8);
+  };
+  PAINT.carrier = function (p) {
+    p.bg(p.col(0.35)); p.frame(p.col(-0.3), 0.3);
+    p.cut(p.at(-5.4, 5.4, Lmm - 17.4, Lmm - 6.6), 0.5); p.cut(p.at(6.4, 10.6, Lmm - 14.1, Lmm - 9.9), 0.4); p.cut(p.at(-10.5, -6.5, Lmm - 13.6, Lmm - 10.4), 0.4);
+    p.label('ANTENNA CARRIER', p.at(-20, 20, COVER_C - 3, COVER_C + 3), p.col(-0.55), 2.6);
+  };
+  PAINT.cover = function (p) {
+    var a = p.at(-22.11, 22.11, COVER_C - 9.9, COVER_C + 9.9), t = p.at(22.11, 27.61, COVER_C - 11.2, COVER_C + 11.2);
+    if (p.face === 'in') {
+      p.bg('#39404c'); p.frame('#5b6472');
+      p.label('COVER SCREEN', [a[0], a[1] + 3, a[2], 7], '#aeb7c4', 3.4); p.label('1.91 in OLED, 536 × 240, no touch', [a[0], a[1] + 11, a[2], 4], '#8a93a0', 1.9, 500);
+    } else {
+      p.bg('#0b0c0f'); p.frame('#3b4250');
+      p.rr(a, 0.9, '#05060a', p.col(-0.1), 0.2);
+      p.label('Incoming call', [a[0], a[1] + 3.6, a[2], 3], '#8d949e', 1.7, 500); p.label('Maya Patel', [a[0], a[1] + 7, a[2], 7], '#f2f1ec', 4.4);
+    }
+    p.rr(t, 0.3, p.col(-0.35)); p.tracks([t[0] + 0.5, t[1] + 4, t[2] - 1, t[3] - 8], 12, GOLD, 0.2, true);
+  };
+  function aerial(p, name) {
+    var i, n = Math.floor(p.h / 2.2), x0 = 0.9, x1 = p.w - 0.9, y;
+    p.bg(p.col(0.3)); p.frame(p.col(-0.3), 0.2);
+    for (i = 0; i < n; i++) {
+      y = 1.2 + i * 2.2;
+      p.line(x0, y, x1, y, p.col(-0.35), 0.45);
+      if (i < n - 1) p.line(i % 2 ? x0 : x1, y, i % 2 ? x0 : x1, y + 2.2, p.col(-0.35), 0.45);
+    }
+    p.rr([p.w / 2 - 1.3, 3, 2.6, p.h - 6], 0.4, p.col(0.55));
+    p.label(name, [p.w / 2 - 1.3, 3, 2.6, p.h - 6], p.col(-0.65), 1.7);
+  }
+  PAINT.wifi = function (p) { aerial(p, 'WI-FI + BLUETOOTH'); };
+  PAINT.gnss = function (p) { aerial(p, 'GPS + WI-FI 2'); };
+  PAINT.nfc = function (p) { p.bg(p.col(-0.3)); p.tracks(p.all(0.15), 3, p.col(0.45), 0.22, p.w > p.h); };
+  PAINT.nfc.sym = true;
+  PAINT.feed = PAINT.kfeed = function (p) { p.bg(GOLD); p.frame('#8f7430', 0.15); p.tracks(p.all(0.3), 3, '#8f7430', 0.12, true); };
+  PAINT.feed.sym = true;
+  PAINT.hinge = PAINT.khinge = function (p) {
+    p.bg(p.col(-0.12)); p.frame(p.col(-0.5), 0.25);
+    p.screw(3.6, p.h / 2, 1.5); p.screw(p.w - 3.6, p.h / 2, 1.5);
+    p.label('HINGE', [6, 1, p.w - 12, p.h - 2], p.col(0.6), 1.9);
+  };
+  PAINT.hinge.sym = true;
+  PAINT.hingeflex = PAINT.khingeflex = function (p, q) {
+    flex(p);
+    var s = p.at(-1, 7, q.y0, q.y1), k = p.at(8.4, 9.6, q.y0, q.y1);
+    p.rr(s, 0, '#33363b'); p.label('HEAT STRAP', s, '#a9adb3', 1.5);
+    p.rr(k, 0, '#1c1e22', GOLD, 0.1);
+    p.label('POWER + DATA', p.at(-10.5, -1.5, q.y0, q.y1), p.col(-0.7), 1.5);
+  };
+  PAINT.dispflex = function (p) { flex(p); p.plug(p.at(-6, 6, 10.2, 12.3)); };
+  PAINT.dispflex.sym = true;
+  PAINT.boardA = function (p) {
+    pcb(p);
+    p.can(p.at(2, 16, 14, 28), 'STORAGE'); p.can(p.at(19, 33, 30, 44), 'MODEM + RADIO'); p.can(p.at(19, 33, 14, 27.5), 'POWER CONTROL');
+    p.can(p.at(-16.5, -2, 34, 44), 'WI-FI + BLUETOOTH'); p.can(p.at(-16.5, -8, 21, 31), 'AUDIO'); p.can(p.at(-6.5, 0.5, 21, 28), 'MOTION');
+    p.plug(p.at(-10, -1, 10.1, 12.3)); p.plug(p.at(1, 8, 10.1, 12.3)); p.plug(p.at(1, 10, 43.3, 45.3));
+    p.label('MAIN BOARD', p.at(-16.5, -1, 14, 19.5), p.col(0.6), 2.8);
+    [[-17.4, 11], [33.6, 11.4], [33.6, 28.8], [-17.4, 32.5]].forEach(function (s) { p.screw(p.x(s[0]), p.y(s[1]), 0.75); });
+  };
+  PAINT.boardW = function (p) {
+    pcb(p);
+    p.can(p.at(-33, -20.5, 12, 21), 'eSIM + NFC'); p.can(p.at(-33, -24, 23, 30), 'GPS');
+    p.plug(p.at(-32, -22, 33, 35)); p.screw(p.x(-21), p.y(26.5), 0.75);
+  };
+  PAINT.boardB = function (p) {
+    pcb(p);
+    if (p.face === 'out') { p.label('MAIN BOARD (bare side, under the cover screen)', p.at(-16, 25, 50, 55), p.col(0.45), 1.9); return; }
+    p.can(p.at(-16.5, -6, 48, 57.5), 'HAPTIC + FLASH'); p.can(p.at(-3, 13, 47.5, 54.5), 'DISPLAY POWER');
+    p.plug(p.at(-4, 6, 56.6, 58.8)); p.plug(p.at(17, 26, 52.5, 55));
+  };
+  PAINT.chip = function (p) {
+    p.bg(SILVER); p.frame(STEEL, 0.25); p.rr(p.all(2.6), 0.5, '#e3e6ea', '#9aa0a8', 0.12);
+    p.label('CHIP +', [1, 4, p.w - 2, 3], '#30363e', 2); p.label('MEMORY', [1, 7, p.w - 2, 3], '#30363e', 2);
+  };
+  PAINT.chip.sym = true;
+  PAINT.backgraphite = function (p) { p.bg('#3b3e43'); p.hatch('rgba(255,255,255,0.08)', 1.6); p.label('GRAPHITE', p.at(0, 30, 34, 40), '#9ea3aa', 2.6); };
+  PAINT.backgraphite.sym = true;
+  PAINT.card = function (p) {
+    p.bg('#b6bbc2'); p.frame(STEEL, 0.25);
+    var s = p.face === 'in' ? [(p.w - 12.3) / 2, (p.h - 8.8) / 2, 12.3, 8.8] : [(p.w - 15) / 2, (p.h - 11) / 2, 15, 11];
+    if (p.face === 'in') { p.rr(s, 0.9, '#e9e4d2', '#8d8a7c', 0.15); p.rr([s[0] + 3, s[1] + 2, 6.3, 4.8], 0.6, GOLD, '#8f7430', 0.12); p.label('SIM', [s[0], s[1] + 6.6, s[2], 2], '#5a5648', 1.4); }
+    else { p.rr(s, 0.7, '#24272d', '#555b64', 0.15); p.tracks([s[0] + 1, s[1] + 1, 3, s[3] - 2], 8, GOLD, 0.5, true); p.label('microSD', [s[0] + 4.5, s[1], s[2] - 5, s[3]], '#d5d9de', 2); }
+  };
+  PAINT.haptic = function (p) {
+    p.bg(p.col(-0.5)); p.rr(p.all(0.3), 1.6, p.col(0.05), p.col(-0.55), 0.22);
+    p.rr([1.3, 1.4, 4.2, p.h - 2.8], 0.6, p.col(-0.28)); p.rr([p.w - 5.5, 1.4, 4.2, p.h - 2.8], 0.6, p.col(-0.28));
+    p.label('HAPTIC MOTOR', [7, 1.5, p.w - 14, p.h - 3], p.col(-0.72), 2.6);
+  };
+  PAINT.haptic.sym = true;
+  PAINT.rearcam = function (p) {
+    if (p.face === 'out') { p.bg('#1b1c21'); p.frame('#3a3d45', 0.3); p.lens(p.w / 2, p.h / 2, 4.4); return; }
+    p.bg(p.col(-0.35)); p.frame(p.col(-0.6), 0.3); p.rr(p.all(1.2), 0.6, p.col(-0.12));
+    p.label('REAR', [1.4, 2.6, p.w - 2.8, 2.2], '#fff', 1.6); p.label('CAMERA', [1.4, 5, p.w - 2.8, 2.2], '#fff', 1.6);
+  };
+  PAINT.camcover = function (p) { p.lens(p.w / 2, p.h / 2, p.w / 2 - 0.1); };
+  PAINT.camcover.sym = true;
+  PAINT.frontcam = function (p) {
+    if (p.face === 'in') { p.bg('#1b1c21'); p.lens(p.w / 2, p.h / 2, p.w / 2 - 0.12); } else p.bg(p.col(-0.35));
+  };
+  PAINT.frontbase = function (p) { p.bg(p.col(-0.35)); p.frame(p.col(-0.6), 0.25); p.label('FRONT', [0.4, 1.1, p.w - 0.8, 1.6], '#fff', 1.1); p.label('CAMERA', [0.4, 2.8, p.w - 0.8, 1.6], '#fff', 1.1); };
+  PAINT.frontbase.sym = true;
+  PAINT.flash = function (p) {
+    if (p.face === 'in') { p.bg(p.col(-0.35)); return; }
+    p.bg('#efe7c8'); p.rr(p.all(0.5), 0.5, '#ffe9a6', '#c2ab5c', 0.15); p.dot(p.w / 2, p.h / 2, 0.75, '#fffbe6', '#d9c478', 0.1);
+  };
+  PAINT.prox = function (p) { p.bg('#1b1c21'); p.dot(p.w / 2, p.h / 2, 0.36, '#43306b'); };
+  PAINT.prox.sym = true;
+  PAINT.receiver = function (p) {
+    p.bg(p.col(-0.4)); p.rr(p.all(0.7), 1.8, p.col(0.2), p.col(-0.55), 0.18);
+    p.label('EARPIECE', p.all(1.6), p.col(-0.72), 1.8);
+  };
+  PAINT.receiver.sym = true;
+  PAINT.earduct = function (p) { p.bg(p.col(0.4)); };
+  PAINT.earduct.sym = true;
+  PAINT.topmic = PAINT.rearmic = PAINT.basemic = PAINT.chinmic = function (p) {
+    p.bg(SILVER); p.frame(STEEL, 0.18); p.dot(p.w / 2, p.h / 2, Math.min(p.w, p.h) * 0.17, '#1e2126');
+  };
+  PAINT.topmic.sym = true;
+  PAINT.hall = function (p) { p.bg('#1d1f24'); p.frame('#4a4f58', 0.12); p.dot(0.5, 0.5, 0.18, '#9097a0'); };
+  PAINT.hall.sym = true;
+  PAINT.magnet = function (p) {
+    p.bg('#b74a40'); p.rr([p.w / 2, 0, p.w / 2, p.h], 0, '#4a70b7');
+    p.label('N', [0, 0, p.w / 2, p.h], '#fff', 1); p.label('S', [p.w / 2, 0, p.w / 2, p.h], '#fff', 1);
+  };
+  PAINT.deck = function (p) {
+    p.bg(p.col(0)); p.frame(p.col(-0.45), 0.4);
+    KEYS.forEach(function (k) {
+      if (k.r) { p.hole(p.x(k.x * 10), p.y(k.d * 10), WELL_R * 10); return; }
+      p.cut([p.x(k.x * 10) - k.w * 5, p.y(k.d * 10) - k.h * 5, k.w * 10, k.h * 10], k.pill ? k.h * 5 : 1);
+    });
+    p.hole(p.x(0), p.y((KEYS_END + DECK1) * 5), 0.45);
+  };
+  PAINT.deck.sym = true;
+  PAINT.keys = function (p) {
+    p.bg(p.col(-0.55)); p.frame(p.col(-0.3), 0.3);
+    KEYS.forEach(function (k) {
+      var x = p.x(k.x * 10), y = p.y(k.d * 10);
+      if (k.r) {
+        p.dot(x, y, k.r * 10, p.col(-0.4), p.col(-0.1), 0.2);
+        [[0, 0], [-3.6, 0], [3.6, 0], [0, -3.6], [0, 3.6]].forEach(function (o) { p.dot(x + o[0], y + o[1], 1.1, SILVER, STEEL, 0.12); });
+        return;
+      }
+      p.rr([x - k.w * 5 + 0.2, y - k.h * 5 + 0.2, k.w * 10 - 0.4, k.h * 10 - 0.4], 0.8, p.col(-0.4), p.col(-0.15), 0.12);
+      p.dot(x, y, Math.min(k.w, k.h) * 2.9, SILVER, STEEL, 0.12);
+    });
+    p.plug(p.at(-5, 5, 3.3, 5.1));
+  };
+  PAINT.keys.sym = true;
+  PAINT.kbspread = function (p) {
+    p.bg('#3b3e43'); p.hatch('rgba(255,255,255,0.07)', 1.8); p.frame(p.col(-0.2), 0.5);
+    p.rr(p.at(-11.4, 11.4, 9.2, Lmm - 14), 0, p.col(-0.2));
+    p.label('GRAPHITE + INSULATION', p.at(13, 31, 20, 60), '#a4a9b0', 2.6);
+  };
+  PAINT.kbspread.sym = true;
+  PAINT.mainflex = function (p) {
+    p.bg(p.col(0.12));
+    p.tracks([1, 0, 9, p.h], 4, p.col(-0.35), 1.3, false); p.tracks([12.5, 0, 8.5, p.h], 8, p.col(-0.3), 0.3, false);
+    p.label('POWER', [1, 8, 9, 30], '#fff', 2.4); p.label('USB', [12.5, 8, 8.5, 30], p.col(-0.75), 2.4);
+  };
+  PAINT.cell = function (p) {
+    p.bg(p.col(-0.15)); p.rr(p.all(0.4), 1.8, p.col(0.2), p.col(-0.4), 0.3);
+    p.line(2.4, 1.2, 2.4, p.h - 1.2, p.col(-0.1), 0.2); p.line(p.w - 2.4, 1.2, p.w - 2.4, p.h - 1.2, p.col(-0.1), 0.2);
+    if (p.face === 'in') {   // the side against the keyboard: the cable runs down its middle, so the print is either side
+      [[5, 12, 14, p.h - 24], [p.w - 19, 12, 14, p.h - 24]].forEach(function (s) {
+        p.rr(s, 1.6, '#1d1f24');
+        p.label('LI-ION BATTERY', [s[0] + 1.5, s[1] + 2, 6, s[3] - 4], '#f3f1ea', 4);
+        p.label('3.85 V  ·  about 2,950 mAh', [s[0] + 8, s[1] + 2, 4.5, s[3] - 4], '#c9c6bd', 2.3, 500);
+      });
+      return;
+    }
+    var r = [8, 16, p.w - 16, 30];
+    p.rr(r, 1.6, '#1d1f24');
+    p.label('LI-ION BATTERY', [r[0] + 3, r[1] + 3, r[2] - 6, 8], '#f3f1ea', 4.8);
+    p.label('3.85 V  ·  about 2,950 mAh  ·  11.4 Wh', [r[0] + 3, r[1] + 13, r[2] - 6, 5], '#c9c6bd', 2.6, 500);
+    p.label('Replaceable. Lift out by the tab.', [r[0] + 3, r[1] + 20, r[2] - 6, 5], '#c9c6bd', 2.4, 500);
+    p.rr([p.w / 2 - 5, 0.9, 10, 5.4], 1.1, '#ff7a1a', '#b9530c', 0.2); p.label('PULL', [p.w / 2 - 5, 0.9, 10, 5.4], '#3b1c05', 2.3);
+  };
+  PAINT.pcm = function (p, q) {
+    pcb(p);
+    p.rr(p.at(2, 8, q.y0 + 0.7, q.y1 - 0.7), 0.2, INKY, STEEL, 0.1); p.rr(p.at(11, 15, q.y0 + 0.8, q.y1 - 0.8), 0.2, INKY, STEEL, 0.1);
+    [-20.5, -16, -11.5].forEach(function (x) { p.rr(p.at(x - 1.4, x + 1.4, q.y1 - 1.5, q.y1 - 0.1), 0.2, GOLD, '#8f7430', 0.1); });
+    p.label('BATTERY SAFETY BOARD', p.at(-32, -24, q.y0, q.y1), p.col(0.5), 1.1);
+  };
+  PAINT.contacts = function (p, q) { p.bg(INKY); [-20.5, -16, -11.5].forEach(function (x) { p.rr(p.at(x - 1.1, x + 1.1, q.y0 + 0.1, q.y1 - 0.1), 0.15, GOLD); }); };
+  PAINT.sub = function (p, q) {
+    pcb(p);
+    p.can(p.at(-27.5, -17.5, 77.2, 84.2), 'CHARGER'); p.can(p.at(-16, -7, 80.2, 84.6), 'FUEL GAUGE');
+    [-20.5, -16, -11.5].forEach(function (x) { p.rr(p.at(x - 1.2, x + 1.2, q.y0 + 0.15, q.y0 + 1.2), 0.15, GOLD, '#8f7430', 0.1); });
+    p.label('CHARGING BOARD', p.at(-16, -6, 76.2, 79.4), p.col(0.6), 1.4);
+  };
+  PAINT.sub2 = function (p) { pcb(p); p.plug(p.at(-4.6, 5.2, 74.9, 77.3)); };
+  PAINT.usb = function (p, q) {
+    p.bg('#bcc1c8'); p.frame('#7d838b', 0.3);
+    p.rr(p.at(-3.7, 3.7, q.y0 + 3.2, q.y1 + 1), 1.3, '#26292f', '#7d838b', 0.2);
+    p.rr(p.at(-2.7, 2.7, q.y0 + 4.2, q.y1 + 1), 0.3, '#3d424a'); p.tracks(p.at(-2.4, 2.4, q.y0 + 4.6, q.y1 - 0.4), 8, GOLD, 0.16, false);
+    p.label('USB-C', p.at(-4, 4, q.y0 + 0.4, q.y0 + 3), '#2c3138', 1.7);
+  };
+  PAINT.usb.sym = true;
+  PAINT.speaker = function (p) {
+    p.bg(p.col(-0.42)); p.frame(p.col(-0.6), 0.25);
+    p.rr([1.1, 1.1, p.w - 2.2, p.h - 3.4], 2, p.col(0.12), p.col(-0.55), 0.2);
+    p.rr([2.9, 2.5, p.w - 5.8, p.h - 6.2], 1.4, p.col(0.42), p.col(-0.2), 0.15);
+    p.label('SPEAKER', [2.9, 2.5, p.w - 5.8, p.h - 6.2], p.col(-0.72), 2);
+    p.rr([2.2, p.h - 1.7, p.w - 4.4, 1], 0.4, '#18191d');
+  };
+  PAINT.speaker.sym = true;
+  function control(p, marks) {
+    p.bg(p.col(-0.35)); p.frame(p.col(-0.6), 0.2); p.rr(p.all(0.55), 0.4, p.col(0.08));
+    marks(p);
+  }
+  PAINT.silent = function (p) { control(p, function () { p.dot(p.w / 2, 1.8, 0.5, '#ff7a1a'); p.dot(p.w / 2, 4.2, 0.5, p.col(-0.5)); }); };
+  PAINT.conn = function (p) { control(p, function () { [3, 6, 9].forEach(function (y, i) { p.dot(p.w / 2, y, 0.5, i === 2 ? '#35b3a2' : p.col(-0.5), '#fff', 0.08); }); }); };
+  PAINT.power = function (p) { control(p, function () { [0.5, 0.95, 1.4].forEach(function (r) { p.dot(p.w / 2, p.h / 2, r, null, p.col(-0.6), 0.14); }); }); };
+  PAINT.zoom = function (p) {
+    control(p, function () {
+      var i; for (i = 0; i < 6; i++) { p.line(1, 1.3 + i * 0.6, p.w - 1, 1.6 + i * 0.6, p.col(-0.55), 0.14); p.line(1, p.h - 1.3 - i * 0.6, p.w - 1, p.h - 1.6 - i * 0.6, p.col(-0.55), 0.14); }
+      p.rr([0.9, p.h / 2 - 1, p.w - 1.8, 2], 0.3, p.col(-0.5));
+    });
+  };
+  PAINT.silent.sym = PAINT.conn.sym = PAINT.power.sym = PAINT.zoom.sym = true;
+  PAINT.post = function (p) { p.bg(p.col(-0.1)); p.frame(p.col(-0.5), 0.2); p.dot(p.w / 2, p.h / 2, 1.25, '#a2a8b0', '#5d636b', 0.15); p.dot(p.w / 2, p.h / 2, 0.65, '#1b1c20'); };
+  PAINT.post.sym = true;
+  PAINT.door = function (p) {
+    p.bg(p.col(0.05)); p.frame(p.col(-0.4), 0.3);
+    p.screw(p.x(-31.3), p.y(Lmm - 5.4), 0.95); p.screw(p.x(31.3), p.y(Lmm - 5.4), 0.95);
+    p.label('BATTERY DOOR', p.at(-25, 25, 38, 46), p.col(-0.6), 3.4);
+    p.label('hooks in at this end', p.at(-20, 20, 5.4, 8.4), p.col(-0.5), 1.8, 500); p.label('two screws at this end', p.at(-20, 20, Lmm - 7, Lmm - 4), p.col(-0.5), 1.8, 500);
+  };
+  PAINT.door.sym = true;
+
+  // ----- parts, built the first time the view is opened -----
+  var ITEMS = [], itemBy = {}, pickMeshes = [];
+  function vol(q) { return (q.x1 - q.x0) * (q.y1 - q.y0) * (q.d1 - q.d0); }
+  function mm(v) { return String(Math.round(v * 100) / 100); }
+  function lo(it, k) { return Math.min.apply(null, it.boxes.map(function (o) { return o[k]; })); }
+  function hi(it, k) { return Math.max.apply(null, it.boxes.map(function (o) { return o[k]; })); }
+  function sizeText(it) {
+    function one(o) { return mm(o.y1 - o.y0) + ' × ' + mm(o.x1 - o.x0) + ' × ' + mm(o.d1 - o.d0); }
+    var q = it.boxes[0], alike = it.boxes.every(function (o) { return one(o) === one(q); });
+    if (alike) return (it.boxes.length > 1 ? it.boxes.length + ' × ' : '') + one(q);
+    return mm(hi(it, 'y1') - lo(it, 'y0')) + ' × ' + mm(hi(it, 'x1') - lo(it, 'x0')) + ' × ' + mm(hi(it, 'd1') - lo(it, 'd0'));
+  }
+  function placeText(it) {
+    return mm(lo(it, 'y0')) + ' to ' + mm(hi(it, 'y1')) + ' mm from the hinge, ' + mm(lo(it, 'd0')) + ' to ' + mm(hi(it, 'd1')) + ' mm deep';
+  }
+  function buildPart(q) {
+    var w = q.x1 - q.x0, h = q.y1 - q.y0, t = q.d1 - q.d0, base = CAT[q.cat][1];
+    var fn = PAINT[q.id] || PAINT[q.id.replace(/[LR0-9]+$/, '')] || PAINT.plain;
+    var S = Math.max(6, Math.min(20, (q.layer ? 768 : 1024) / Math.max(w, h)));
+    var faces = (fn.sym ? ['in'] : ['in', 'out']).map(function (name) {
+      var cv = document.createElement('canvas');
+      cv.width = Math.max(8, Math.round(w * S)); cv.height = Math.max(8, Math.round(h * S));
+      var tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = maxAniso;
+      return { cv: cv, tex: tex, name: name };
+    });
+    q.paint = function () {
+      faces.forEach(function (f) {
+        var c = f.cv.getContext('2d');
+        c.clearRect(0, 0, f.cv.width, f.cv.height);
+        fn(pen(c, f.cv.width / w, q, f.name), q); f.tex.needsUpdate = true;
+      });
+    };
+    q.paint();
+    function mat(o) { o.roughness = 0.72; o.metalness = 0; o.transparent = !!q.layer; o.depthWrite = !q.layer; return new THREE.MeshStandardMaterial(o); }
+    var side = mat({ color: srgb(base).multiplyScalar(0.5) }), mIn = mat({ map: faces[0].tex }), mOut = faces[1] ? mat({ map: faces[1].tex }) : mIn;
+    q.mats = faces[1] ? [side, mIn, mOut] : [side, mIn];
+    var geo, mesh;
+    if (q.id === 'camcover') {
+      geo = new THREE.CylinderGeometry(w / 20, w / 20, t / 10, 48); geo.rotateX(Math.PI / 2);
+      mesh = new THREE.Mesh(geo, [side, mIn, mOut]);
+    } else {
+      mesh = new THREE.Mesh(new THREE.BoxGeometry(w / 10, h / 10, t / 10), [side, side, side, side, mIn, mOut]);
+    }
+    mesh.layers.set(XRAY); mesh.userData.q = q; mesh.castShadow = !q.layer; if (q.layer) mesh.renderOrder = 2;
+    var node = new THREE.Group();
+    q.z0 = -(q.d0 + q.d1) / 20;
+    node.position.set((q.x0 + q.x1) / 20, (q.half === 'top' ? 1 : -1) * (q.y0 + q.y1) / 20, q.z0);
+    node.add(mesh); (q.half === 'top' ? top : bottom).add(node);
+    q.node = node; q.mesh = mesh; pickMeshes.push(mesh);
+  }
+  // pull apart: every part moves along the half's depth, away from the middle of the half
+  function spread() { PARTS.forEach(function (q) { q.node.position.z = q.z0 + (q.z0 + T / 2) * ex * 5; }); }
+  // how each part looks for the current state: lit when pointed at or chosen, faint when something
+  // else is chosen or its kind is filtered out; the thin sheets firm up when pulled apart
+  function look() {
+    PARTS.forEach(function (q) {
+      var it = q.item, on = it === hot || it === sel;
+      var dim = !on && ((catOnly && q.cat !== catOnly) || (sel && it !== sel));
+      var a = q.shell ? 0.06 : 0.14, o = q.layer ? a + ((q.shell ? 0.5 : 0.92) - a) * ex : 1;
+      if (on && q.layer) o = Math.max(o, 0.88);
+      if (dim) o *= q.layer ? 0.3 : 0.2;
+      var tr = !!q.layer || o < 0.995, glow = on ? 0.45 : 0;
+      q.mats.forEach(function (m) {
+        if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; }
+        m.opacity = o; m.depthWrite = !tr;
+        m.emissive.copy(srgb(CAT[q.cat][1])).multiplyScalar(glow);
+      });
+      q.mesh.castShadow = !tr;
+    });
+  }
+
+  var xrBox = document.getElementById('xr'), leaders = document.getElementById('leaders'), calloutBox = document.getElementById('callouts');
+  var legendBox = document.getElementById('legend'), pcard = document.getElementById('pcard'), hintTag = document.getElementById('hint');
+  var SVGNS = 'http://www.w3.org/2000/svg', listRows = [], catChips = {}, apartBtn = null, labelsBtn = null;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function card() {
+    var it = hot || sel;
+    pcard.textContent = '';
+    if (!it) {
+      pcard.appendChild(el('b', '', 'Inside the phone'));
+      pcard.appendChild(el('span', '', 'Point at a part or a label to see what it is. Click one to keep it picked out; click it again to let go.'));
+      return;
+    }
+    var head = el('b'), chip = el('i');
+    chip.style.background = hexCss(CAT[it.cat][1]);
+    head.appendChild(chip); head.appendChild(document.createTextNode(it.name));
+    pcard.appendChild(head);
+    pcard.appendChild(el('span', '', it.text));
+    pcard.appendChild(el('small', '', CAT[it.cat][0] + ' · ' + (it.half === 'top' ? 'screen half' : 'keyboard half') + ' · ' + sizeText(it) + ' mm · ' + placeText(it)));
+  }
+  function sync() {
+    look(); card();
+    listRows.forEach(function (r) { r.el.setAttribute('aria-pressed', String(r.it === sel)); r.el.classList.toggle('hot', r.it === hot); });
+    Object.keys(catChips).forEach(function (k) { catChips[k].setAttribute('aria-pressed', String(catOnly === k)); });
+    apartBtn.setAttribute('aria-pressed', String(exT > 0.5)); labelsBtn.setAttribute('aria-pressed', String(labelsOn));
+  }
+  function setHot(it) { if (hot !== it) { hot = it; sync(); } }
+  function choose(it) { sel = it === sel ? null : it; sync(); }
+  function hover(node, it) {
+    node.addEventListener('mouseenter', function () { setHot(it); });
+    node.addEventListener('mouseleave', function () { if (hot === it) setHot(null); });
+    node.addEventListener('focus', function () { setHot(it); });
+    node.addEventListener('blur', function () { if (hot === it) setHot(null); });
+    node.addEventListener('click', function () { choose(it); });
+  }
+  function buildInside() {
+    insideBuilt = true;
+    PARTS.forEach(function (q) {
+      var key = q.half + '|' + q.name, it = itemBy[key], inf = INFO[q.name] || [q.name, ''];
+      if (!it) {
+        it = itemBy[key] = { half: q.half, name: q.name, cat: q.cat, short: inf[0], text: inf[1], minor: !!inf[2], boxes: [], sheet: true };
+        ITEMS.push(it);
+      }
+      it.boxes.push(q); q.item = it; if (!q.layer) it.sheet = false;
+    });
+    ITEMS.forEach(function (it, i) {
+      it.main = it.boxes.slice().sort(function (a, b) { return vol(b) - vol(a); })[0];
+      it.vol = it.boxes.reduce(function (s, q) { return s + vol(q); }, 0);
+      // a label, its leader line and the dot where the line lands
+      var b = el('button', 'co'), dot = el('i');
+      b.type = 'button'; dot.style.background = hexCss(CAT[it.cat][1]);
+      b.appendChild(dot); b.appendChild(document.createTextNode(it.short)); b.style.display = 'none';
+      hover(b, it); calloutBox.appendChild(b);
+      var path = document.createElementNS(SVGNS, 'path'), pin = document.createElementNS(SVGNS, 'circle');
+      pin.setAttribute('r', '2.2'); path.style.display = pin.style.display = 'none';
+      leaders.appendChild(path); leaders.appendChild(pin);
+      it.co = { el: b, path: path, pin: pin, w: 0, side: it.sheet ? (i % 2 ? 1 : -1) : 0, key: '' };
+    });
+    PARTS.forEach(buildPart);
+    // legend: two switches, then one chip per kind of part; a chip shows that kind alone
+    apartBtn = el('button', 'chip', 'Pull apart'); apartBtn.type = 'button';
+    apartBtn.addEventListener('click', function () { exT = exT > 0.5 ? 0 : 1; goView(exT ? 'apart' : 'hero'); sync(); });
+    labelsBtn = el('button', 'chip', 'Labels'); labelsBtn.type = 'button';
+    labelsBtn.addEventListener('click', function () { labelsOn = !labelsOn; sync(); });
+    legendBox.appendChild(apartBtn); legendBox.appendChild(labelsBtn);
+    Object.keys(CAT).forEach(function (k) {
+      var b = el('button', 'chip'), dot = el('i');
+      b.type = 'button'; b.title = CAT[k][0]; dot.style.background = hexCss(CAT[k][1]);
+      b.appendChild(dot); b.appendChild(document.createTextNode(CAT[k][2]));
+      b.addEventListener('click', function () { catOnly = catOnly === k ? null : k; sync(); });
+      legendBox.appendChild(b); catChips[k] = b;
+    });
+    // the list under the model: name, size and what it is for, grouped by half
+    var host = document.getElementById('parts');
+    [['top', 'Screen half'], ['bottom', 'Keyboard half']].forEach(function (hf) {
+      var col = el('div');
+      col.appendChild(el('h3', '', hf[1]));
+      ITEMS.forEach(function (it) {
+        if (it.half !== hf[0]) return;
+        var row = el('button', 'part'), chip = el('i'), body = el('div');
+        row.type = 'button'; row.setAttribute('aria-pressed', 'false');
+        chip.style.background = hexCss(CAT[it.cat][1]);
+        var line = el('strong', '', it.name); line.appendChild(el('span', '', sizeText(it)));
+        body.appendChild(line); body.appendChild(el('em', '', it.text));
+        row.appendChild(chip); row.appendChild(body);
+        hover(row, it); col.appendChild(row); listRows.push({ el: row, it: it });
+      });
+      host.appendChild(col);
+    });
+    if (document.fonts && document.fonts.status !== 'loaded' && document.fonts.ready) {
+      document.fonts.ready.then(function () { PARTS.forEach(function (q) { q.paint(); }); ITEMS.forEach(function (it) { it.co.w = 0; }); });
+    }
+    sync();
+  }
+
+  // which part is under the pointer: the nearest solid part, else the nearest sheet
+  var pickRay = new THREE.Raycaster(), pickNdc = new THREE.Vector2();
+  pickRay.layers.set(XRAY);
+  function pickAt(cx, cy) {
+    var r = canvas.getBoundingClientRect(), hits, i, q, sheet = null;
+    pickNdc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    pickRay.setFromCamera(pickNdc, camera);
+    hits = pickRay.intersectObjects(pickMeshes, false);
+    for (i = 0; i < hits.length; i++) {
+      q = hits[i].object.userData.q;
+      if (catOnly && q.cat !== catOnly) continue;
+      if (!q.layer) return q.item;
+      if (!sheet && (ex > 0.5 || catOnly || !q.shell)) sheet = q.item;
+    }
+    return ex > 0.5 || catOnly ? sheet : null;
+  }
+
+  // labels down both sides of the stage, each with a line to its part
+  var coV = new THREE.Vector3(), CO_GAP = 19;
+  function hideCo(o) { if (o.key !== 'x') { o.key = 'x'; o.el.style.display = o.path.style.display = o.pin.style.display = 'none'; } }
+  function layoutLabels() {
+    // labels keep clear of the legend above and the card below
+    var wide = stageW >= 520, list = [], yMin = legendBox.offsetTop + legendBox.offsetHeight + 16, yMax = stageH - pcard.offsetHeight - 30;
+    var room = Math.max(1, Math.floor((yMax - yMin) / CO_GAP) + 1);
+    ITEMS.forEach(function (it) {
+      var o = it.co, on = it === hot || it === sel, show;
+      if (catOnly) show = it.cat === catOnly || on;
+      else show = on || (wide && !it.minor && (!it.sheet || ex > 0.5));
+      if (!labelsOn && !on) show = false;
+      if (show) {
+        it.main.mesh.getWorldPosition(coV).project(camera);
+        if (coV.z > 1) show = false;
+      }
+      if (!show) { hideCo(o); return; }
+      o.ax = (coV.x * 0.5 + 0.5) * stageW; o.ay = (-coV.y * 0.5 + 0.5) * stageH; o.on = on;
+      list.push(it);
+    });
+    if (!list.length) return;
+    var xs = list.map(function (it) { return it.co.ax; }).sort(function (a, b) { return a - b; }), mid = xs[Math.floor(xs.length / 2)];
+    list.forEach(function (it) {
+      var o = it.co;
+      if (it.sheet) return;
+      if (!o.side || (o.ax - mid) * o.side < -14) o.side = o.ax < mid ? -1 : 1;
+    });
+    // a full side hands the labels nearest the middle to the other side
+    [-1, 1].forEach(function (side) {
+      var mine = list.filter(function (it) { return it.co.side === side; }), other = list.length - mine.length;
+      mine.sort(function (a, b) { return (a.co.ax - b.co.ax) * side; });
+      while (mine.length > room && other < room) { mine.shift().co.side = -side; other++; }
+    });
+    [-1, 1].forEach(function (side) {
+      var col = list.filter(function (it) { return it.co.side === side; });
+      // too many for one side: the smallest parts give up their labels first
+      if (col.length > room) {
+        col.sort(function (a, b) { return (b.co.on ? 1e9 : b.vol) - (a.co.on ? 1e9 : a.vol); });
+        col.slice(room).forEach(function (it) { hideCo(it.co); });
+        col = col.slice(0, room);
+      }
+      col.forEach(function (it) {
+        var o = it.co;
+        if (it.sheet) {   // a sheet's line lands on its edge, not its middle
+          coV.set(side * (it.main.x1 - it.main.x0) / 20 * 0.97, 0, 0); it.main.mesh.localToWorld(coV).project(camera);
+          o.ax = (coV.x * 0.5 + 0.5) * stageW; o.ay = (-coV.y * 0.5 + 0.5) * stageH;
+        }
+      });
+      col.sort(function (a, b) { return a.co.ay - b.co.ay; });
+      var ys = col.map(function (it) { return Math.max(yMin, Math.min(yMax, it.co.ay)); }), i;
+      for (i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + CO_GAP);
+      if (ys.length && ys[ys.length - 1] > yMax) {
+        ys[ys.length - 1] = yMax;
+        for (i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - CO_GAP);
+      }
+      col.forEach(function (it, n) {
+        var o = it.co, y = Math.round(ys[n]), lx, sx, key;
+        if (o.key === 'x' || o.key === '') { o.el.style.display = ''; o.path.style.display = o.pin.style.display = ''; }
+        if (!o.w) o.w = o.el.offsetWidth;
+        lx = side < 0 ? 10 : stageW - 10 - o.w; sx = side < 0 ? lx + o.w + 3 : lx - 3;
+        key = lx + ',' + y + ',' + Math.round(o.ax) + ',' + Math.round(o.ay) + ',' + (o.on ? 1 : 0);
+        if (key === o.key) return;
+        o.key = key;
+        o.el.style.transform = 'translate(' + Math.round(lx) + 'px,' + (y - 9) + 'px)';
+        o.el.classList.toggle('on', o.on);
+        o.path.setAttribute('d', 'M' + sx + ' ' + y + 'L' + (sx - side * 12) + ' ' + y + 'L' + o.ax.toFixed(1) + ' ' + o.ay.toFixed(1));
+        o.path.setAttribute('class', o.on ? 'on' : '');
+        o.pin.setAttribute('cx', o.ax.toFixed(1)); o.pin.setAttribute('cy', o.ay.toFixed(1)); o.pin.setAttribute('class', o.on ? 'on' : '');
+      });
+    });
+  }
+  // called once a frame while the view is open
+  function insideFrame(dt) {
+    if (hoverXY) { setHot(pickAt(hoverXY[0], hoverXY[1])); hoverXY = null; }
+    if (ex !== exT) {
+      ex = reduce ? exT : ex + (exT - ex) * (1 - Math.exp(-dt * 5));
+      if (Math.abs(exT - ex) < 0.002) ex = exT;
+      spread(); look();
+    }
+  }
+  function setXray(on) {
+    xray = on;
+    if (on && !insideBuilt) buildInside();
+    camera.layers.set(on ? XRAY : 0);
+    xrBox.hidden = !on; hintTag.hidden = on;
+    if (!on && insideBuilt) { hot = sel = catOnly = null; exT = ex = 0; spread(); sync(); }
+  }
+
   function applyFinish(name) {
     finish = name;
     var f = FINISHES[name];
@@ -1460,6 +2321,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     tiMat.color.copy(srgb(f.ti));
     wellMat.color.copy(srgb(f.shell)).multiplyScalar(0.72);
     breakMat.color.copy(srgb(f.shell)).multiplyScalar(0.66);
+    ghostMat.color.copy(srgb(f.shell)); ghostLine.color.copy(srgb(f.shell));
     drawKeys();
     document.querySelectorAll('[data-finish]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.finish === name)); });
   }
@@ -1484,7 +2346,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     outside: new THREE.Vector3(-0.15, 0.22, -0.96),
     edge: new THREE.Vector3(0.98, 0.14, 0.1),
     left: new THREE.Vector3(-0.98, 0.14, 0.1),
-    lid: new THREE.Vector3(0.12, 0.2, 0.97)
+    lid: new THREE.Vector3(0.12, 0.2, 0.97),
+    apart: new THREE.Vector3(0.8, 0.36, 0.48)
   };
   var BASE_DIST = 42;
   function distScale() { var a = camera.aspect || 1; return a < 0.95 ? Math.min(1.9, 0.95 / a) : 1; }
@@ -1494,7 +2357,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === name)); });
   }
   function goView(name, instant) {
-    var to = VIEWS[name].clone().normalize().multiplyScalar(BASE_DIST * distScale()).add(target);
+    var to = VIEWS[name].clone().normalize().multiplyScalar(BASE_DIST * distScale() * (xray ? (name === 'apart' ? 1.45 : 1.3) : 1)).add(target);
     setViewButtons(name);
     if (instant || reduce) { camera.position.copy(to); camera.lookAt(target); controls.update(); tween = null; return; }
     var a = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target));
@@ -1571,6 +2434,14 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     drawKeys(); drawScreen();
     if (callMode) { if (targetAngle < OPEN / 2) setTarget(OPEN); if (spin) setSpin(false); goView('inside'); }
   });
+  var xrayBtn = document.getElementById('xray'), insideBox = document.getElementById('inside');
+  xrayBtn.addEventListener('click', function () {
+    setXray(!xray);
+    xrayBtn.setAttribute('aria-pressed', String(xray));
+    insideBox.hidden = !xray;
+    if (xray) { if (spin) setSpin(false); if (targetAngle < OPEN / 2) setTarget(OPEN); }
+    goView('hero');   // the inside view stands a little further back, to leave room for the labels
+  });
   var batteryBtn = document.getElementById('battery');
   batteryBtn.addEventListener('click', function () {
     doorOff = !doorOff;
@@ -1614,11 +2485,15 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     var moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), quick = performance.now() - down.t < 450;
     down = null;
     if (moved > 6 || !quick) return;
+    if (xray) { var hit = pickAt(e.clientX, e.clientY); if (hit || sel) choose(hit || sel); return; }
     var r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
     if (raycaster.intersectObjects(meshes, false).length) toggle();
   });
+
+  canvas.addEventListener('pointermove', function (e) { if (xray && !e.buttons && e.pointerType !== 'touch') hoverXY = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerleave', function () { hoverXY = null; if (xray) setHot(null); });
 
   // ---------- sizing ----------
   var firstLayout = true;
@@ -1626,6 +2501,7 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     var r = stage.getBoundingClientRect();
     if (!r.width || !r.height) return;
     renderer.setSize(r.width, r.height, false);
+    stageW = r.width; stageH = r.height;
     camera.aspect = r.width / r.height;
     camera.updateProjectionMatrix();
     controls.minDistance = 20 * distScale();
@@ -1677,7 +2553,9 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
     }
     controls.autoRotate = spin && !tween;
     controls.update();
+    if (xray) insideFrame(dt);
     renderer.render(scene, camera);
+    if (xray) layoutLabels();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
